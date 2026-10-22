@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { ScrollToTop } from './components/ScrollToTop';
 import { HomePage } from './pages/HomePage';
+import { BpoPage } from './pages/BpoPage';
 import { HistoryPage } from './pages/HistoryPage';
 import { OnboardingPage } from './pages/OnboardingPage';
 import { MatheusPerfilGainsPage } from './pages/MatheusPerfilGainsPage';
@@ -44,6 +45,7 @@ function AppContent() {
       <main className="flex-1">
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/bpo-financeiro" element={<BpoPage />} />
           <Route path="/diagnostico" element={<HomePage />} />
           <Route path="/pre-diagnostico" element={<HomePage />} />
           <Route path="/diagnostico-de-caixa" element={<HomePage />} />
