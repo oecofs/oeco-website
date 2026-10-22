@@ -5,6 +5,7 @@ import React, { useEffect, useRef, useState } from "react";
 export const StickyScroll = ({
   content,
   contentClassName,
+  className,
 }: {
   content: {
     title: string;
@@ -12,6 +13,7 @@ export const StickyScroll = ({
     content?: React.ReactNode;
   }[];
   contentClassName?: string;
+  className?: string;
 }) => {
   const [activeCard, setActiveCard] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
@@ -22,7 +24,7 @@ export const StickyScroll = ({
   const cardLength = content.length;
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    const cardsBreakpoints = content.map((_, index) => index / cardLength);
+    const cardsBreakpoints = content.map((_, index) => index / (cardLength - 0.5));
     const closestBreakpointIndex = cardsBreakpoints.reduce(
       (acc, breakpoint, index) => {
         const distance = Math.abs(latest - breakpoint);
@@ -40,12 +42,14 @@ export const StickyScroll = ({
     "#0f172a", // slate-900
     "#000000", // black
     "#171717", // neutral-900
+    "#111827", // gray-900
   ];
 
   const linearGradients = [
     "linear-gradient(to bottom right, #06b6d4, #10b981)",
     "linear-gradient(to bottom right, #ec4899, #6366f1)",
     "linear-gradient(to bottom right, #f97316, #eab308)",
+    "linear-gradient(to bottom right, #10b981, #059669)",
   ];
 
   const [backgroundGradient, setBackgroundGradient] = useState(
@@ -61,13 +65,16 @@ export const StickyScroll = ({
       animate={{
         backgroundColor: backgroundColors[activeCard % backgroundColors.length],
       }}
-      className="relative h-[30rem] overflow-y-auto flex justify-center space-x-10 rounded-2xl p-10 scrollbar-none"
+      className={cn(
+        "relative h-[34rem] sm:h-[36rem] overflow-y-auto flex justify-center space-x-10 rounded-2xl p-6 sm:p-10 scrollbar-none",
+        className
+      )}
       ref={ref}
     >
       <div className="relative flex items-start px-4">
         <div className="max-w-2xl">
           {content.map((item, index) => (
-            <div key={item.title + index} className="my-20">
+            <div key={item.title + index} className="my-16 sm:my-20">
               <motion.h2
                 initial={{
                   opacity: 0,
@@ -92,13 +99,13 @@ export const StickyScroll = ({
               </motion.p>
             </div>
           ))}
-          <div className="h-40" />
+          <div className="h-72 sm:h-80" />
         </div>
       </div>
       <div
         style={{ background: backgroundGradient }}
         className={cn(
-          "hidden lg:block h-60 w-80 rounded-xl bg-white sticky top-10 overflow-hidden shadow-xl",
+          "hidden lg:block h-64 w-80 lg:w-96 rounded-xl bg-white sticky top-10 overflow-hidden shadow-xl shrink-0",
           contentClassName
         )}
       >

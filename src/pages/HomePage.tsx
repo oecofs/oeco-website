@@ -260,53 +260,60 @@ export const HomePage: React.FC = () => {
       {/* ============================================================ */}
       {/* DOBRA 1: HERO EDITORIAL DE ALTO PRESTÍGIO                   */}
       {/* ============================================================ */}
-      <section className="relative min-h-[90vh] flex items-center justify-center pt-24 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        {/* Background Beams sutil com opacidade controlada */}
-        <div className="absolute inset-0 pointer-events-none opacity-25">
-          <BackgroundBeams />
-        </div>
-
+      <section className="relative min-h-[85vh] flex items-center justify-center pt-28 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden bg-slate-50 [background:radial-gradient(125%_125%_at_50%_15%,#ffffff_45%,#f1f5f9_100%)]">
         <div className="relative z-10 max-w-4xl mx-auto text-center space-y-8">
-          {/* Linha de Badges Sutis */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-4 py-2 rounded-full bg-white/80 border border-stone-200/80 shadow-xs backdrop-blur-md text-xs font-semibold text-stone-700"
-          >
-            <span className="flex items-center gap-1.5 text-[#4F6D46]">
-              <ShieldCheck className="w-4 h-4" />
-              Exclusivo para Empresas de Serviços
-            </span>
-            <span className="text-stone-300 hidden sm:inline">•</span>
-            <span className="flex items-center gap-1 text-stone-700">
-              <Award className="w-3.5 h-3.5 text-stone-500" />
-              Liderança Mestre UFRJ & CRC Ativo
-            </span>
-            <span className="text-stone-300 hidden sm:inline">•</span>
-            <span className="text-stone-600">
-              Atendimento Consultivo Direto
-            </span>
-          </motion.div>
-
-          {/* Headline H1 Editorial */}
+          {/* Headline H1 com Animação Palavra por Palavra */}
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 leading-[1.12]"
+            variants={{
+              hidden: { opacity: 0 },
+              show: {
+                opacity: 1,
+                transition: {
+                  staggerChildren: 0.1,
+                },
+              },
+            }}
+            initial="hidden"
+            animate="show"
+            className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 leading-[1.14] flex flex-wrap justify-center gap-x-2.5 sm:gap-x-3.5 gap-y-1"
           >
-            Inteligência financeira e contábil integrada para empresas de serviços que{' '}
-            <span className="text-[#4F6D46] underline decoration-[#4F6D46]/30 underline-offset-8">
-              recusam o amadorismo
-            </span>
+            {[
+              { text: "Inteligência", highlight: false },
+              { text: "financeira", highlight: false },
+              { text: "e", highlight: false },
+              { text: "contábil", highlight: false },
+              { text: "integrada", highlight: false },
+              { text: "para", highlight: false },
+              { text: "empresas", highlight: false },
+              { text: "de", highlight: false },
+              { text: "serviços", highlight: false },
+              { text: "que", highlight: false },
+              { text: "recusam", highlight: true },
+              { text: "o", highlight: true },
+              { text: "amadorismo", highlight: true },
+            ].map((word, idx) => (
+              <motion.span
+                key={idx}
+                variants={{
+                  hidden: { opacity: 0, y: 20 },
+                  show: { opacity: 1, y: 0 },
+                }}
+                className={
+                  word.highlight
+                    ? "text-[#4F6D46] underline decoration-[#4F6D46]/30 underline-offset-8 inline-block"
+                    : "inline-block"
+                }
+              >
+                {word.text}
+              </motion.span>
+            ))}
           </motion.h1>
 
           {/* Subheadline Explicativa */}
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
             className="text-base sm:text-xl text-stone-600 max-w-3xl mx-auto leading-relaxed font-normal"
           >
             Da rotina diária de conciliação bancária ao planejamento tributário e direção de C-Level. Unimos <strong>BPO Financeiro</strong>, <strong>Contabilidade no Simples Nacional</strong> e <strong>CFO as a Service</strong> orientados por um Diagnóstico Profundo.
@@ -316,7 +323,7 @@ export const HomePage: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4"
           >
             <MagneticButton onClick={openModal}>
@@ -338,10 +345,6 @@ export const HomePage: React.FC = () => {
               Conhecer a Tríade OECO ↓
             </Button>
           </motion.div>
-
-          <p className="text-xs text-stone-500 pt-1">
-            ⏱️ Reunião executiva de 30 a 60 minutos • Análise de processos, tributação e gargalos de caixa
-          </p>
         </div>
       </section>
 
@@ -350,9 +353,6 @@ export const HomePage: React.FC = () => {
       {/* ============================================================ */}
       <section id="triade-oeco" className="py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
         <div className="text-center space-y-4 mb-16">
-          <span className="text-xs uppercase font-extrabold tracking-wider text-[#4F6D46] bg-[#4F6D46]/10 px-3.5 py-1.5 rounded-full">
-            A Tríade Estratégica OECO
-          </span>
           <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Três frentes de atuação sob o mesmo teto
           </h2>
@@ -388,6 +388,10 @@ export const HomePage: React.FC = () => {
                 <ul className="space-y-2.5">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#4F6D46] shrink-0 mt-0.5" />
+                    <span><strong>Emissão de Notas Fiscais:</strong> emissão ágil de NFS-e sem erros e em estrita conformidade tributária.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-[#4F6D46] shrink-0 mt-0.5" />
                     <span><strong>Conciliação bancária matinal:</strong> extratos, cartões e contas alinhados todo dia útil.</span>
                   </li>
                   <li className="flex items-start gap-2">
@@ -396,7 +400,7 @@ export const HomePage: React.FC = () => {
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#4F6D46] shrink-0 mt-0.5" />
-                    <span><strong>Contas a Receber ativo:</strong> régua de cobrança preventiva e emissão ágil de NFS-e.</span>
+                    <span><strong>Contas a Receber ativo:</strong> régua de cobrança preventiva e gestão de recebíveis.</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#4F6D46] shrink-0 mt-0.5" />
@@ -531,9 +535,6 @@ export const HomePage: React.FC = () => {
       {/* ============================================================ */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
         <div className="text-center space-y-3 mb-12">
-          <span className="text-xs uppercase font-extrabold tracking-wider text-[#4F6D46] bg-[#4F6D46]/10 px-3.5 py-1.5 rounded-full">
-            O Fim da Fragmentação
-          </span>
           <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Por que o modelo isolado quebra as empresas?
           </h2>
@@ -563,31 +564,13 @@ export const HomePage: React.FC = () => {
             <Network className="w-7 h-7" />
           </div>
 
-          <div className="space-y-3 max-w-2xl mx-auto">
-            <span className="text-xs uppercase font-extrabold tracking-wider text-[#4F6D46]">
-              O Conselho Executivo Expandido
-            </span>
-            <h3 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-              A OECO é o radar que detecta o gargalo. Acionamos especialistas homologados da nossa rede de mais de 50 empreendedores.
+          <div className="space-y-4 max-w-2xl mx-auto">
+            <h3 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight leading-snug">
+              A OECO é o radar que detecta o gargalo. Acionamos especialistas homologados da nossa rede de mais de 50 empresários.
             </h3>
             <p className="text-sm text-stone-600 leading-relaxed">
               Enquanto contadores tradicionais apenas registram o passado, nós conectamos sua empresa com as soluções certas. Quando nosso diagnóstico revela problemas contratuais, riscos trabalhistas, gargalos de TI ou seguros patrimoniais, nós não deixamos você desamparado: acionamos imediatamente parceiros homologados do nosso ecossistema.
             </p>
-          </div>
-
-          <div className="pt-4 flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs font-bold text-stone-700">
-            <span className="px-3 py-1.5 rounded-xl bg-stone-100 border border-stone-200">
-              ⚖️ Jurídico & Contratos
-            </span>
-            <span className="px-3 py-1.5 rounded-xl bg-stone-100 border border-stone-200">
-              💻 Tecnologia & Sistemas ERP
-            </span>
-            <span className="px-3 py-1.5 rounded-xl bg-stone-100 border border-stone-200">
-              🛡️ Seguros & Blindagem
-            </span>
-            <span className="px-3 py-1.5 rounded-xl bg-stone-100 border border-stone-200">
-              📈 Operações & Vendas
-            </span>
           </div>
         </motion.div>
       </section>
@@ -597,9 +580,6 @@ export const HomePage: React.FC = () => {
       {/* ============================================================ */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
         <div className="text-center space-y-3 mb-6">
-          <span className="text-xs uppercase font-extrabold tracking-wider text-[#4F6D46] bg-[#4F6D46]/10 px-3.5 py-1.5 rounded-full">
-            Especialização Setorial
-          </span>
           <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Soluções desenhadas para a realidade do seu nicho
           </h2>
@@ -617,143 +597,147 @@ export const HomePage: React.FC = () => {
       {/* ============================================================ */}
       {/* DOBRA 6: AUTORIDADE DO FUNDADOR (BENTO GRID)                */}
       {/* ============================================================ */}
+      {/* ============================================================ */}
+      {/* DOBRA 6: AUTORIDADE DO FUNDADOR (BENTO GRID)                */}
+      {/* ============================================================ */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
         <div className="text-center space-y-3 mb-14">
-          <span className="text-xs uppercase font-extrabold tracking-wider text-[#4F6D46] bg-[#4F6D46]/10 px-3.5 py-1.5 rounded-full">
-            Autoridade Executiva
-          </span>
           <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
             A mente por trás da engenharia financeira da OECO
           </h2>
           <p className="text-stone-600 max-w-2xl mx-auto text-sm leading-relaxed">
-            Liderança que combina rigor acadêmico de elite, experiência em auditoria de grande porte e vivência direta com fundos de investimento internacionais.
+            Liderança que combina rigor acadêmico de elite, experiência em auditoria e vivência direta com fundos de investimento internacionais.
           </p>
         </div>
 
         {/* Bento Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {/* Bento Card 1: Matheus Marques Perfil (Largo: col-span-2) */}
+          {/* Bento Card 1: Destaque Máximo - Padrão Global Carta EUA (col-span-2) */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="md:col-span-2 bg-white border border-stone-200/90 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-sm relative overflow-hidden"
+            className="md:col-span-2 bg-gradient-to-br from-[#1C1815] via-[#28211B] to-[#120F0D] text-white rounded-3xl p-7 sm:p-9 flex flex-col justify-between shadow-lg border border-[#E2C382]/20 relative overflow-hidden"
           >
             <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-[#122318] text-white flex items-center justify-center font-bold text-lg">
-                  MM
+              <div className="flex items-center justify-between">
+                <div className="w-12 h-12 rounded-2xl bg-[#E2C382]/15 text-[#E2C382] flex items-center justify-center font-bold">
+                  <Globe2 className="w-6 h-6" />
                 </div>
-                <div>
-                  <h3 className="text-xl font-bold text-slate-900">
-                    Matheus Marques
-                  </h3>
-                  <p className="text-xs text-[#4F6D46] font-semibold">
-                    Fundador da OECO • Mestre em Ciências Contábeis (UFRJ) • CRC Ativo
-                  </p>
-                </div>
+                <span className="text-xs font-black px-3 py-1 rounded-full bg-[#E2C382]/20 text-[#E2C382] border border-[#E2C382]/30 uppercase tracking-wider">
+                  AUM &gt; US$ 300M
+                </span>
               </div>
-              <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-                Especialista em governança, finanças e contabilidade para empresas em crescimento. Criou a OECO com o compromisso de trazer a sofisticação e o rigor de governança de fundos internacionais para a rotina diária das PMEs prestadoras de serviços no Brasil.
-              </p>
+              <div>
+                <h3 className="text-xl sm:text-2xl font-bold text-white">
+                  Carta (EUA) • Gestão de Fundos de VC & PE Americanos
+                </h3>
+                <p className="text-xs sm:text-sm text-stone-300 mt-2.5 leading-relaxed font-normal">
+                  Experiência internacional imersiva lidando diretamente com fundadores e gestores de fundos de Venture Capital, Private Equity e Private Credit no ecossistema americano com centenas de milhões de dólares sob gestão. Esse mesmo nível de governança corporativa, rigor de auditoria e sofisticação estratégica é aplicado diretamente ao caixa da sua empresa.
+                </p>
+              </div>
             </div>
-
-            <div className="pt-6 mt-6 border-t border-stone-100 flex flex-wrap items-center gap-3 text-xs text-stone-500 font-medium">
-              <span className="flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#4F6D46]" />
-                Mestre em Ciências Contábeis UFRJ
-              </span>
-              <span className="flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#4F6D46]" />
-                Contador Registrado (CRC)
-              </span>
-              <span className="flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#4F6D46]" />
-                Atuação Consultiva Direta
-              </span>
+            <div className="pt-6 mt-6 border-t border-white/10 flex items-center justify-between text-xs text-[#E2C382] font-semibold">
+              <span>Governança de padrão internacional aplicada ao seu negócio</span>
+              <ArrowRight className="w-4 h-4" />
             </div>
           </motion.div>
 
-          {/* Bento Card 2: Padrão Global Carta EUA */}
+          {/* Bento Card 2: Matheus Marques Perfil (col-span-1) */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="bg-gradient-to-br from-[#1C1815] to-[#2B231D] text-white rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-sm border border-stone-800"
+            className="md:col-span-1 bg-white border border-stone-200/90 rounded-3xl p-6 sm:p-7 flex flex-col justify-between shadow-sm relative overflow-hidden"
           >
-            <div className="space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#E2C382]">
-                <Globe2 className="w-5 h-5" />
+            <div className="space-y-3.5">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-full bg-[#122318] text-white flex items-center justify-center font-bold text-lg shrink-0">
+                  MM
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold text-slate-900">
+                    Matheus Marques
+                  </h3>
+                  <p className="text-xs text-[#4F6D46] font-semibold">
+                    Fundador da OECO • CRC Ativo
+                  </p>
+                </div>
               </div>
-              <span className="text-[11px] uppercase tracking-wider text-[#E2C382] font-extrabold">
-                Padrão Global C-Level
-              </span>
-              <h4 className="text-lg font-bold text-white">
-                Carta (EUA) • AUM &gt; US$ 300M
-              </h4>
-              <p className="text-xs text-stone-300 leading-relaxed">
-                Experiência internacional imersiva lidando diretamente com fundadores e gestores de fundos de Venture Capital, Private Equity e Private Credit no ecossistema americano.
+              <p className="text-xs text-stone-600 leading-relaxed">
+                Mestre em Ciências Contábeis pela UFRJ. Combina sólida formação acadêmica com vivência prática executiva para liderar cada sessão de diagnóstico e direcionar os clientes.
               </p>
             </div>
-            <div className="pt-4 text-[11px] text-[#E2C382] font-semibold">
-              Rigor executivo aplicado ao seu caixa ➔
+
+            <div className="pt-4 mt-4 border-t border-stone-100 space-y-1.5 text-xs text-stone-500 font-medium">
+              <div className="flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#4F6D46] shrink-0" />
+                <span>Mestre em Contabilidade (UFRJ)</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#4F6D46] shrink-0" />
+                <span>Atendimento Consultivo Direto</span>
+              </div>
             </div>
           </motion.div>
 
-          {/* Bento Card 3: Implantação e Legado Lemobs */}
+          {/* Bento Card 3: Lemobs - Prova de Execução (col-span-2) */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="bg-white border border-stone-200/90 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-sm"
+            className="md:col-span-2 bg-white border border-stone-200/90 rounded-3xl p-7 sm:p-8 flex flex-col justify-between shadow-sm"
           >
-            <div className="space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-[#EAF2E8] text-[#4F6D46] flex items-center justify-center">
-                <Layers className="w-5 h-5" />
+            <div className="space-y-3.5">
+              <div className="flex items-center justify-between">
+                <div className="w-11 h-11 rounded-2xl bg-[#EAF2E8] text-[#4F6D46] flex items-center justify-center">
+                  <Layers className="w-5 h-5" />
+                </div>
+                <span className="text-xs font-bold text-[#4F6D46] bg-[#EAF2E8] px-3 py-1 rounded-full uppercase tracking-wider">
+                  Prova de Execução
+                </span>
               </div>
-              <span className="text-[11px] uppercase tracking-wider text-[#4F6D46] font-extrabold">
-                Capacidade de Implantação
-              </span>
-              <h4 className="text-lg font-bold text-slate-900">
-                Lemobs • Legado Operacional
-              </h4>
-              <p className="text-xs text-stone-600 leading-relaxed">
-                Estruturação de processos e rotinas financeiras do zero. Processos implementados que continuam gerando impacto positivo e sustentabilidade operacional anos depois.
-              </p>
+              <div>
+                <h4 className="text-xl font-bold text-slate-900">
+                  Lemobs • Estruturação Financeira & Legado Operacional
+                </h4>
+                <p className="text-xs sm:text-sm text-stone-600 mt-2 leading-relaxed">
+                  Estruturação completa da área financeira e das rotinas de controle do zero. Os processos, controles e arquitetura implantados continuam sustentando a operação e gerando eficiência anos após sua criação, comprovando que nossas soluções são construídas para durar.
+                </p>
+              </div>
             </div>
-            <div className="pt-4 text-[11px] text-[#4F6D46] font-semibold">
-              Arquitetura de processos que perdura
+            <div className="pt-4 mt-4 border-t border-stone-100 text-xs text-[#4F6D46] font-semibold flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4 text-[#4F6D46]" />
+              <span>Arquitetura de processos financeiros que perdura e escala</span>
             </div>
           </motion.div>
 
-          {/* Bento Card 4: Rigor de Grande Porte Furnas (Largo: col-span-2) */}
+          {/* Bento Card 4: Furnas - Reduzido para card de apoio (col-span-1) */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.3 }}
-            className="md:col-span-2 bg-white border border-stone-200/90 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-sm"
+            className="md:col-span-1 bg-stone-50/80 border border-stone-200/80 rounded-3xl p-6 flex flex-col justify-between shadow-xs"
           >
             <div className="space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-stone-100 text-stone-800 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-stone-200 text-stone-700 flex items-center justify-center">
                 <Building2 className="w-5 h-5" />
               </div>
-              <span className="text-[11px] uppercase tracking-wider text-stone-500 font-extrabold">
-                Rigor Contábil & Demonstrações Oficiais
-              </span>
-              <h4 className="text-lg font-bold text-slate-900">
-                Furnas Centrais Elétricas • Demonstrações Contábeis & Auditoria
-              </h4>
-              <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-                Vivência na elaboração de balanços e notas explicativas para uma das maiores empresas de energia do país, consolidando os padrões mais exigentes de auditoria e conformidade fiscal.
-              </p>
+              <div>
+                <h4 className="text-base font-bold text-slate-900">
+                  Furnas Centrais Elétricas
+                </h4>
+                <p className="text-xs text-stone-500 mt-1.5 leading-relaxed">
+                  Vivência na área de demonstrações contábeis e rotinas de auditoria em grande geradora de energia, consolidando o rigor técnico para balanços e DREs oficiais.
+                </p>
+              </div>
             </div>
-            <div className="pt-4 text-[11px] text-stone-500 font-semibold flex items-center gap-2">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#4F6D46]" />
-              Conhecimento técnico que blinda balanços patrimoniais e DREs
+            <div className="pt-3 border-t border-stone-200/60 text-[11px] text-stone-500 font-medium">
+              Rigor técnico de auditoria e conformidade fiscal
             </div>
           </motion.div>
         </div>
@@ -776,17 +760,12 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div className="relative z-10 space-y-4 max-w-3xl mx-auto">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-[#FAF5EB] text-xs font-bold uppercase tracking-wider border border-white/15">
-              <Sparkles className="w-3.5 h-3.5 text-[#A3C999]" />
-              Primeiro Passo • Diagnóstico Estratégico
-            </span>
-
             <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
               Descubra onde seu negócio está sangrando caixa e qual o plano exato para crescer
             </h2>
 
             <p className="text-sm sm:text-base text-stone-300 max-w-2xl mx-auto leading-relaxed font-normal">
-              Agende uma sessão executiva de 30 a 60 minutos diretamente com nossa liderança. Faremos uma auditoria do seu fluxo financeiro, enquadramento fiscal e processos antes de prescrever qualquer serviço.
+              Agende uma sessão executiva de 60 minutos diretamente com nossa liderança. Faremos uma auditoria do seu fluxo financeiro, enquadramento fiscal e processos antes de prescrever qualquer serviço.
             </p>
           </div>
 
@@ -796,24 +775,10 @@ export const HomePage: React.FC = () => {
                 size="lg"
                 className="bg-[#4F6D46] hover:bg-[#3f5737] text-white font-bold px-10 py-7 rounded-2xl text-base sm:text-lg shadow-xl hover:shadow-2xl transition-all flex items-center gap-3 group mx-auto"
               >
-                <span>Solicitar Diagnóstico Financeiro (30 a 60 min)</span>
+                <span>Solicitar Diagnóstico Financeiro de 60 minutos</span>
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Button>
             </MagneticButton>
-          </div>
-
-          <div className="relative z-10 pt-4 flex flex-wrap items-center justify-center gap-4 text-xs text-stone-400">
-            <span className="flex items-center gap-1.5">
-              <Clock className="w-4 h-4 text-[#A3C999]" /> Reunião de 30 a 60 minutos
-            </span>
-            <span>•</span>
-            <span className="flex items-center gap-1.5">
-              <Briefcase className="w-4 h-4 text-[#A3C999]" /> Focado em Prestadores de Serviços
-            </span>
-            <span>•</span>
-            <span className="flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-[#A3C999]" /> Sigilo absoluto de dados
-            </span>
           </div>
         </motion.div>
       </section>
