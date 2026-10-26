@@ -265,33 +265,33 @@ export const HomePage: React.FC = () => {
           {/* Headline H1 com Animação e Cadência de Leitura Impactante */}
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 leading-[1.14] flex flex-wrap justify-center gap-x-2.5 sm:gap-x-3.5 gap-y-1">
             {[
-              // Bloco 1: A Solução Integrada (cadência ágil e assertiva)
-              { text: "Inteligência", delay: 0.05, highlight: false },
-              { text: "financeira", delay: 0.16, highlight: false },
-              { text: "e", delay: 0.25, highlight: false },
-              { text: "contábil", delay: 0.34, highlight: false },
-              { text: "integrada", delay: 0.45, highlight: false },
+              // Bloco 1: A Solução (ritmo de oratória executiva)
+              { text: "Inteligência", delay: 0.10, highlight: false },
+              { text: "financeira", delay: 0.28, highlight: false },
+              { text: "e", delay: 0.42, highlight: false },
+              { text: "contábil", delay: 0.54, highlight: false },
+              { text: "integrada", delay: 0.72, highlight: false },
 
-              // Bloco 2: O Alvo (pausa respiratória natural)
-              { text: "para", delay: 0.70, highlight: false },
-              { text: "empresas", delay: 0.82, highlight: false },
-              { text: "de", delay: 0.92, highlight: false },
-              { text: "serviços", delay: 1.02, highlight: false },
+              // Bloco 2: O Nicho (pausa respiratória de 320ms)
+              { text: "para", delay: 1.04, highlight: false },
+              { text: "empresas", delay: 1.20, highlight: false },
+              { text: "de", delay: 1.34, highlight: false },
+              { text: "serviços", delay: 1.48, highlight: false },
 
-              // Bloco 3: O Conector de Tensão
-              { text: "que", delay: 1.25, highlight: false },
+              // Bloco 3: O Gatilho de Tensão (pausa de 420ms)
+              { text: "que", delay: 1.90, highlight: false },
 
-              // Bloco 4: O Clímax Impactante ("recusam o amadorismo" - cadência pausada e pesada)
-              { text: "recusam", delay: 1.55, highlight: true },
-              { text: "o", delay: 1.78, highlight: true },
-              { text: "amadorismo", delay: 2.02, highlight: true },
+              // Bloco 4: O Clímax Impactante ("recusam o amadorismo" - cadência solene de 400-450ms)
+              { text: "recusam", delay: 2.35, highlight: true },
+              { text: "o", delay: 2.75, highlight: true },
+              { text: "amadorismo", delay: 3.15, highlight: true },
             ].map((word, idx) => (
               <motion.span
                 key={idx}
                 initial={{ opacity: 0, y: word.highlight ? 22 : 16, filter: "blur(4px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 transition={{
-                  duration: word.highlight ? 0.5 : 0.38,
+                  duration: word.highlight ? 0.55 : 0.40,
                   delay: word.delay,
                   ease: [0.22, 1, 0.36, 1],
                 }}
@@ -310,7 +310,7 @@ export const HomePage: React.FC = () => {
           <motion.p
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 2.3, ease: "easeOut" }}
+            transition={{ duration: 0.6, delay: 3.60, ease: "easeOut" }}
             className="text-base sm:text-xl text-stone-600 max-w-3xl mx-auto leading-relaxed font-normal"
           >
             Da rotina diária de conciliação bancária ao planejamento tributário e direção de C-Level. Unimos <strong>BPO Financeiro</strong>, <strong>Contabilidade no Simples Nacional</strong> e <strong>CFO as a Service</strong> orientados por um Diagnóstico Profundo.
@@ -320,7 +320,7 @@ export const HomePage: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 2.5, ease: "easeOut" }}
+            transition={{ duration: 0.6, delay: 3.85, ease: "easeOut" }}
             className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4"
           >
             <MagneticButton onClick={openModal}>
