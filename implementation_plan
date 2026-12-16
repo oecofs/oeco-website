@@ -1,0 +1,358 @@
+# Master Implementation Plan: OECO Financial Solutions (SEO, GEO & Hub-and-Spoke Ecosystem)
+
+Este documento consolida o novo planejamento arquitetural, mercadológico e técnico para a reestruturação completa do ecossistema digital da **OECO**. O plano foi reconstruído com base na sessão estratégica de alinhamento com o Gemini, integrando **SEO clássico**, **GEO (Generative Engine Optimization para IA)**, **Arquitetura Hub-and-Spoke de Nichos** e a filosofia do **Diagnóstico Financeiro Profundo** como eixo central de conversão.
+
+> **Atualizado em 11/12/2026** com as decisões tomadas após o Dossiê Estratégico da Bellalu (09/12/2026). Onde este plano e a seção 0 discordarem, vale a seção 0.
+
+---
+
+## ✅ 0. Decisões que valem acima de tudo (09 e 10/12/2026)
+
+### 0.1. Direção visual: "editorial com assinatura"
+- Base sóbria em **linho, café e verde**, títulos com **serifa**.
+- **O fio da tecelã** (origem Oecophylla, a formiga-tecelã) atravessa a página e liga as seções. É a assinatura do site.
+- A calculadora de vazamentos tem cara de **documento financeiro elegante**.
+- O vídeo de marca (HyperFrames) aparece em **um único lugar**, e **nunca no hero**.
+- Fotos reais da OECO e do ensaio do Matheus; nada de banco de imagens.
+- A opção escura "cinematográfica" foi descartada.
+
+### 0.2. Oferta e preços (públicos, sempre "a partir de")
+| Serviço | A partir de |
+|---|---|
+| OECO Start (sistema, degrau de entrada; ex.: advogado recém-formado) | R$ 97/mês (preço fixo, decidido em 15/12/2026) |
+| BPO Operacional | R$ 700/mês |
+| BPO Estratégico | R$ 1.500/mês |
+| CFO as a Service | R$ 3.000/mês |
+| Combo Essencial (BPO Operacional + Contabilidade Simples Nacional) | R$ 1.300/mês |
+| Combo Estratégico (BPO Estratégico + Contabilidade) | R$ 2.100/mês |
+
+- O preço final é definido **depois do diagnóstico**.
+- **Contabilidade só é vendida em combo.**
+- **CFO (uso interno, não vai para o site):** oferecido só após pelo menos 6 meses de BPO e conforme o cliente; advocacia normalmente não precisa de CFO, a não ser que o escritório cresça muito.
+
+### 0.3. Diagnóstico de entrada (pago)
+- **R$ 350, 60 minutos.** Nada de diagnóstico gratuito e nada de "30 min".
+- Os R$ 350 são **abatidos** se o cliente assinar em até **15 dias**.
+- Promoções pontuais só para o BNI, fora do site.
+- Fluxo: perguntas + pedido de documentos → sessão → em até **7 dias**, reunião com os resultados e a proposta. Proposta em **24h** para quem já está decidido. Mini-relatório em **48h** também é aceitável.
+
+### 0.4. Prazos que podemos prometer em público
+- Implantação em 4 etapas / 30 dias, com revisão da implantação aos 30 dias.
+- Primeiro DRE confiável em **45 dias**.
+- Fechamento mensal **até o 10º dia útil** (não "1º dia útil").
+- Reunião mensal de 30 min.
+- Resposta e retorno no WhatsApp em até 24h.
+- **Conciliação diária é a meta, construída com o tempo.** Não prometer nos primeiros meses. "Primeira conciliação em 7 dias" não é entrega pública.
+
+### 0.5. Público
+- **Advocacia é o segmento prioritário.** PMEs continuam atendidas. Contadores parceiros são um canal.
+
+### 0.6. Alegações (regras do CFC; público conservador)
+- **Nada de "rede de 50+ parceiros"** em lugar nenhum do site. Os contatos do BNI são apresentados pelo Matheus em conversa, quando o cliente já confia nele.
+- **Carta:** o Matheus não operou nem geriu fundos. Ele auditou o histórico financeiro de cada fundo e o reconstruiu no sistema da Carta; nos últimos 2 anos cuidou dos maiores clientes da Carta nesse processo. Nunca escrever "operou fundos" nem citar AUM. No máximo uma linha discreta e factual na seção Sobre.
+- Percentuais de economia de imposto e comparações de custo só entram com fonte e de forma moderada.
+
+### 0.7. Calculadora de vazamentos
+- Mostra o resultado de graça; o contato para a lista é opcional.
+- Perguntas rápidas de **sim/não** (sinais de alerta) que o cliente responde sem perguntar ao contador.
+- **Atualizado em 15/12/2026:** vale estimar os **custos invisíveis** (o valor da hora do empresário e as horas gastas com nota, contas e cobrança), porque são o gargalo que ele não percebe. A estimativa usa os números do próprio visitante, aparece como estimativa ("pelos seus números") e não promete aumento de faturamento. Continua fora: pedir ao visitante valores de perdas da empresa que ele não sabe responder.
+
+---
+
+## 🏛️ 1. O Princípio Estratégico Central: O Diagnóstico como Keystone
+
+O maior diferencial da OECO em relação a escritórios tradicionais de contabilidade e BPO é o posicionamento como **Médico Corporativo**:
+> **"Nenhum tratamento é prescrito antes de um exame clínico detalhado. Na OECO, nenhum serviço é contratado sem o Diagnóstico Financeiro Profundo."**
+
+### 1.1. Eliminação do "Fale Conosco" Transacional
+- Ficam banidos do site CTAs genéricos como *"Fale com um contador"*, *"Peça um orçamento"* ou *"Entre em contato"*.
+- **Universal CTA em todo o site:** **"Agendar Diagnóstico Financeiro"** (pago, R$ 350, 60 min; ver 0.3). Perto do botão, deixar claro o preço e o abatimento em 15 dias.
+
+### 1.2. A Jornada do Diagnóstico Financeiro (`/diagnostico`)
+A página dedicada do diagnóstico explica as 3 fases do processo:
+1. **Fase 1: Auditoria de Rotina e Fluxo de Caixa:** Mapeamento de como o dinheiro entra e sai, conciliação bancária, softwares utilizados e rotinas operacionais diárias.
+2. **Fase 2: Análise Estrutural e Sangrias de Capital:** Verificação do enquadramento tributário (Simples vs. Presumido/Real), custos ocultos, bitributação, folha/pró-labore e margem real por contrato/procedimento.
+3. **Fase 3: Reunião Executiva de Prescrição:** Apresentação do Raio-X detalhado com os pontos de perda de caixa e a prescrição sob medida:
+   - Se o gargalo é operacional diário ➔ **BPO Financeiro**.
+   - Se o gargalo é fiscal/societário ➔ **Contabilidade Simples Nacional**.
+   - Se o gargalo é direção, orçamentação e escala ➔ **CFO as a Service** (na prática, após 6+ meses de BPO; ver 0.2).
+   - Prazos da Fase 3: resultados e proposta em até 7 dias após a sessão; 24h para quem já está decidido.
+
+---
+
+## 🗺️ 2. Arquitetura de Rotas e URL Hierarchy
+
+Abandonamos a ideia de subdomínios (ex: `blog.oeco...`) para preservar 100% da autoridade de domínio (PageRank e Entity Trust) dentro da raiz. Cada nicho opera como um **Hub de Conversão**, e os artigos derivam diretamente dele como **Spokes Especializados**.
+
+```mermaid
+graph TD
+    HOME["/ (Home Hub & Router Executivo)"]
+    
+    %% Serviços Nucleares
+    HOME --> BPO["/bpo-financeiro"]
+    HOME --> CONTAB["/contabilidade"]
+    HOME --> CFO["/cfo-as-a-service"]
+    HOME --> DIAG["/diagnostico"]
+    HOME --> HIST["/historia"]
+    
+    %% Hubs de Nichos Estratégicos (Advocacia é o prioritário)
+    HOME --> N_CONST["/construcao-civil (Hub Construtoras & Obras)"]
+    HOME --> N_BEAUTY["/saloes-de-beleza (Hub Salões & Estética)"]
+    HOME --> N_LEGAL["/advogados (Hub Escritórios de Advocacia)"]
+    HOME --> N_HEALTH["/clinicas-de-saude (Hub Clínicas Médicas & Odonto)"]
+    HOME --> N_TECH["/startups (Hub Startups & Empresas Tech)"]
+    
+    %% Spokes de Nicho (Artigos Especializados)
+    N_CONST --> S_CONST["/construcao-civil/[artigo-slug]"]
+    N_BEAUTY --> S_BEAUTY["/saloes-de-beleza/[artigo-slug]"]
+    N_LEGAL --> S_LEGAL["/advogados/[artigo-slug]"]
+    N_HEALTH --> S_HEALTH["/clinicas-de-saude/[artigo-slug]"]
+    N_TECH --> S_TECH["/startups/[artigo-slug]"]
+```
+
+---
+
+## 🧩 3. As Páginas Nucleares do Ecossistema
+
+### 3.1. `HomePage.tsx` — O Hub Central e Roteador Executivo (`/`)
+A Home não tenta fechar uma venda detalhada de cada serviço; ela funciona como um **hub de autoridade e direcionador de intenção**.
+1. **Hero Editorial de Alta Classe:**
+   - *Headline:* "Inteligência financeira e contábil integrada para empresas que recusam o amadorismo"
+   - *Subheadline:* "Da rotina diária de caixa ao planejamento tributário e direção executiva de C-Level. Unimos BPO Financeiro, Contabilidade no Simples Nacional e CFO as a Service orientados por um Diagnóstico Profundo."
+   - *CTAs:* `[Solicitar Diagnóstico Financeiro]` e `[Explorar Soluções]` (scroll para os cards).
+2. **A Tríade OECO (3 Portais de Serviço)**, cada um com o preço "a partir de" (ver 0.2):
+   - **BPO Financeiro** (a partir de R$ 700): terceirização da rotina, contas a pagar e a receber, conciliação bancária e fechamento mensal até o 10º dia útil. A conciliação diária é a meta, construída com o tempo.
+   - **Contabilidade Simples Nacional** (só em combo, a partir de R$ 1.300): abertura, legalização, cálculo de DAS, Fator R e escrituração oficial.
+   - **CFO as a Service** (a partir de R$ 3.000): planejamento orçamentário, forecast, cenários e comitê mensal com os sócios.
+3. **O Fim da Fragmentação (O Diferencial OECO):**
+   - Contraste entre o financeiro improvisado, a contabilidade distante que só gera guias e a falta de direção. Tom sóbrio, sem atacar ninguém.
+4. **Calculadora de vazamentos** (ver 0.7): perguntas de sim/não, visual de documento financeiro, resultado grátis.
+5. **Setores com Soluções Especializadas (Grid de Nichos):**
+   - **Advocacia em destaque** (segmento prioritário); depois Construção Civil, Beleza, Clínicas de Saúde e Startups.
+6. **Autoridade do Fundador (Matheus Marques):**
+   - Mestre em Ciências Contábeis pela UFRJ, CRC ativo, experiência em Furnas e na Carta (EUA). A linha da Carta segue o texto exato da seção 0.6.
+7. **CTA Final:** Agendar o Diagnóstico Financeiro (R$ 350, 60 min).
+- **Remover da Home atual:** a seção "Ecossistema de 50+ parceiros" e qualquer linha sobre "fundos com centenas de milhões".
+- **Assinatura visual:** o fio da tecelã liga as dobras. O vídeo de marca, se entrar, fica em uma dobra só, fora do hero.
+
+---
+
+### 3.2. `/bpo-financeiro` (`BpoPage.tsx`) — A Engenharia da Rotina Financeira
+- **Foco:** Empresas sufocadas pela rotina operacional, misturando contas pessoais com a PJ ou sem visibilidade diária de saldo.
+- **Estrutura:**
+  - Dois níveis: **BPO Operacional** (a partir de R$ 700) e **BPO Estratégico** (a partir de R$ 1.500).
+  - O que é o BPO na prática: conciliação bancária (rumo à diária, construída com o tempo), contas a pagar com agendamento bancário sem acesso à assinatura/saque, cobrança ativa e relatórios.
+  - Segurança Operacional: Segregação total de funções (a OECO opera, o sócio autoriza).
+  - Onboarding de 30 dias em 4 etapas (Plano de Contas, parametrização de ERP e rotina de conciliação), com revisão aos 30 dias.
+  - Prazos públicos: primeiro DRE confiável em 45 dias, fechamento até o 10º dia útil, reunião mensal de 30 min, retorno no WhatsApp em 24h.
+  - CTA: Solicitar Diagnóstico Financeiro de Rotina.
+
+---
+
+### 3.3. `/contabilidade` (`AccountingPage.tsx`) — Contabilidade Estratégica para o Simples Nacional
+- **Foco:** Pequenas e médias empresas de serviços e comércio que buscam conformidade fiscal impecável e redução lícita de impostos.
+- **Venda só em combo:** Combo Essencial (a partir de R$ 1.300) e Combo Estratégico (a partir de R$ 2.100). A página apresenta a contabilidade, mas o CTA leva ao combo / diagnóstico.
+- **Os 4 Pilares da Contabilidade OECO:**
+  1. *Abertura & Legalização:* Escolha da natureza jurídica ideal (LTDA/SLU), CNAEs estratégicos e obtenção rápida de CNPJ.
+  2. *Gestão Fiscal & Fator R:* Monitoramento contínuo da folha de pagamento vs. receita para enquadrar no Anexo III em vez do Anexo V quando a lei permitir (sem prometer percentual de economia; ver 0.6).
+  3. *Departamento Pessoal & Folha:* Folha de pagamento, pró-labore, eSocial, guias de FGTS/INSS e conformidade trabalhista.
+  4. *Escrituração & Demonstrações Oficiais:* Balanço Patrimonial e DRE elaborados com rigor acadêmico, prontos para bancos, licitações e captação.
+- **Sinergia OECO:** Para clientes de BPO, a contabilidade recebe o mês fechado e organizado até o 10º dia útil, sem correria de notas no fim do mês.
+- **CTA:** Solicitar Diagnóstico Contábil & Fiscal.
+
+---
+
+### 3.4. `/cfo-as-a-service` (`CfoPage.tsx`) — Diretoria Financeira Executiva Sob Medida
+- **Foco:** Empresas faturando entre R$ 50k e R$ 1M+/mês precisando de sofisticação estratégica sem o custo fixo de um CFO sênior em tempo integral. (Só citar o custo de mercado de um CFO se houver fonte.)
+- **Preço:** a partir de R$ 3.000/mês. Regra interna dos 6 meses de BPO fica fora do site (ver 0.2).
+- **Estética:** a mesma do site (linho, café, verde, serifa), com toques bronze discretos. Nada de página escura.
+- **Os 4 Módulos do CFO:**
+  1. *Planejamento Orçamentário Anual & Forecast Dinâmico.*
+  2. *Modelagem Financeira de Cenários (Otimista, Neutro, Estresse) e Valuation.*
+  3. *Comitê Executivo Mensal de Decisão:* Reunião mensal com os sócios para dissecar indicadores, desvios e próximos passos.
+  4. *Relações Bancárias e Captação:* Dossiês executivos para negociação de taxas e expansão.
+- **CTA:** Agendar Diagnóstico Estratégico com Matheus Marques.
+
+---
+
+### 3.5. `/diagnostico` (`DiagnosticPage.tsx` + `DiagnosticModal.tsx`)
+Página e fluxo interativo de diagnóstico que valida o fit da empresa:
+- **Oferta clara no topo:** R$ 350, 60 min, abatidos se assinar em 15 dias (ver 0.3).
+- Formulário em etapas: Faturamento médio, Regime tributário atual, Maior dor financeira, Quantidade de sócios/funcionários e Contato.
+- Explicação do roteiro do diagnóstico (perguntas + documentos ➔ sessão de 60 min ➔ resultados e proposta em até 7 dias).
+- A calculadora de vazamentos (0.7) é a porta de entrada gratuita e leva a este diagnóstico pago.
+- Hoje `/diagnostico` só abre a Home (ver `App.tsx`). Como o diagnóstico passou a ser pago, a página precisa explicar o preço antes do agendamento.
+
+---
+
+## 🎯 4. Os 5 Hubs de Nicho e seus Artigos Estratégicos (Spokes)
+
+> **Prioridade:** Advocacia (4.3) é construída primeiro. Os outros nichos vêm depois, na ordem que fizer sentido comercial.
+>
+> **Em aberto:** a URL de beleza aparece como `/saloes-de-beleza` e como `/profissionais-da-beleza`, e o site atual usa `/beleza`. Escolher uma só antes de construir.
+
+Cada página de nicho possui:
+- **Topo (80%):** Landing page de conversão com dores cirúrgicas daquele mercado e proposta de valor específica.
+- **Base (20%):** **"Central de Inteligência Setorial"** apresentando os artigos especializados (Spokes) que resolvem dúvidas profundas e direcionam de volta para o Diagnóstico.
+
+---
+
+### 4.1. Nicho 1: Construção Civil & Empreiteiras (`/construcao-civil`)
+* **Hub URL:** `/construcao-civil`
+* **Headline:** "Gestão financeira de obras: do canteiro ao fechamento sem sangria de capital"
+* **Spokes (Artigos de Autoridade):**
+  1. `/construcao-civil/fluxo-de-caixa-medicoes-obras`: Como gerenciar o gap financeiro entre a medição física da obra e o pagamento real do cliente.
+  2. `/construcao-civil/gestao-financeira-centro-de-custos-obras`: O fim da conta bancária global: como alocar despesas rigorosamente por canteiro e contrato.
+  3. `/construcao-civil/terceirizacao-bpo-financeiro-contas-a-pagar`: Controle de contas a pagar na construção: eliminando duplicidades de boletos e notas fiscais de materiais.
+  4. `/construcao-civil/tributacao-obras-ret-lucro-presumido`: RET (Regime Especial de Tributação) vs. Lucro Presumido e desoneração da folha na construção civil.
+  5. `/construcao-civil/risco-trabalhista-retencao-inss-iss-empreiteiros`: Retenções de INSS e ISS de subempreiteiros: como blindar sua construtora contra passivos trabalhistas.
+
+---
+
+### 4.2. Nicho 2: Salões de Beleza, Estética & Spas (`/saloes-de-beleza`)
+* **Hub URL:** `/saloes-de-beleza`
+* **Headline:** "Gestão financeira para negócios de beleza: pare de pagar para trabalhar e tenha lucro real"
+* **Spokes (Artigos de Autoridade):**
+  1. `/saloes-de-beleza/lei-salao-parceiro-tributacao`: Lei do Salão-Parceiro (13.352/2016): como emitir notas fiscais e recolher Simples Nacional apenas sobre a cota-parte do salão.
+  2. `/saloes-de-beleza/conciliacao-cartoes-taxas-ocultas`: Conciliação de cartões e maquininhas: como estancar perdas invisíveis com taxas antecipadas e estornos.
+  3. `/saloes-de-beleza/precificacao-servicos-salao`: Precificação real de procedimentos: calculando tempo de cadeira, custo de produto (lavatório) e comissão de profissionais.
+  4. `/saloes-de-beleza/controle-estoque-fluxo-de-caixa`: Dinheiro parado no estoque: rotatividade de produtos químicos e home care sem sufocar o capital de giro.
+  5. `/saloes-de-beleza/expansao-franquias-estetica-planejamento`: Da cadeira ao segundo estúdio: planejamento financeiro para expandir sua operação de estética.
+
+---
+
+### 4.3. Nicho 3: Advogados & Sociedades de Advocacia (`/advogados`)
+* **Hub URL:** `/advogados`
+* **Headline:** "Estabilidade financeira e inteligência tributária para escritórios de advocacia"
+* **Spokes (Artigos de Autoridade):**
+  1. `/advogados/fluxo-de-caixa-honorarios-exito-recorrentes`: A montanha-russa dos alvarás: como suavizar o fluxo de caixa equilibrando honorários de êxito e contratos recorrentes (partidários).
+  2. `/advogados/separacao-alvaras-custas-judiciais-caixa`: A armadilha de misturar alvarás de clientes com o caixa operacional do escritório.
+  3. `/advogados/distribuicao-de-lucros-sociedade-advogados`: Regras de distribuição de lucros isenta de IR e pró-labore para sócios de advocacia (OAB).
+  4. `/advogados/tributacao-simples-nacional-lucro-presumido`: Simples Nacional (Anexo IV) vs. Lucro Presumido para sociedades uniprofissionais de advogados.
+  5. `/advogados/planejamento-financeiro-contratacao-advogados-associados`: Advogados associados vs. CLT: estruturação de repasses e incentivos com segurança jurídica e previsibilidade.
+
+---
+
+### 4.4. Nicho 4: Clínicas de Saúde, Médicos & Dentistas (`/clinicas-de-saude`)
+* **Hub URL:** `/clinicas-de-saude`
+* **Headline:** "Finanças clínicas de alta performance: estanque as glosas, reduza impostos e maximize a margem do consultório"
+* **Spokes (Artigos de Autoridade):**
+  1. `/clinicas-de-saude/equiparacao-hospitalar-fator-r-medicos`: Equiparação Hospitalar e Fator R: quando clínicas médicas e odontológicas podem reduzir a carga tributária (sem prometer percentual).
+  2. `/clinicas-de-saude/repasse-medico-bitributacao-clinicas`: Eliminação de bitributação nos repasses a médicos e cirurgiões-dentistas parceiros da clínica.
+  3. `/clinicas-de-saude/gestao-de-glosas-planos-de-saude-caixa`: Gestão e conciliação de glosas médicas: rastreando faturamentos TISS/TUSS até a conta corrente e recorrendo a tempo.
+  4. `/clinicas-de-saude/roi-equipamentos-medicos-odontologicos`: Como calcular o ROI real e planejar a aquisição de equipamentos de alto ticket (lasers, tomógrafos, ultrassom).
+  5. `/clinicas-de-saude/gestao-fluxo-caixa-convenios-vs-particulares`: Equilíbrio de capital de giro: sobrevivendo ao ciclo de 60-90 dias de repasse dos planos de saúde.
+
+---
+
+### 4.5. Nicho 5: Startups & Empresas Tech (`/startups`)
+* **Hub URL:** `/startups`
+* **Headline:** "BPO financeiro e inteligência de CFO para startups: estenda seu runway e prepare sua empresa para captar"
+* **Spokes (Artigos de Autoridade):**
+  1. `/startups/como-calcular-burn-rate-runway`: Como calcular Net Burn Rate e Runway dinâmico para planejar rodadas de investimento com segurança.
+  2. `/startups/simples-nacional-fator-r-tecnologia`: Otimização fiscal para software (SaaS) e tecnologia: migração estratégica entre Anexo III e Anexo V do Simples Nacional.
+  3. `/startups/due-diligence-financeira-investidores`: Organização financeira e contábil para due diligence de fundos de venture capital e investidores anjo.
+  4. `/startups/terceirizacao-bpo-financeiro-founders`: A armadilha do fundador contador: por que delegar o financeiro nos primeiros anos acelera o product-market fit.
+  5. `/startups/unit-economics-cac-ltv-saas`: Modelagem de Unit Economics: acompanhamento de LTV, CAC, Churn e Payback para justificar investimentos.
+
+---
+
+## ⚡ 5. O Protocolo Técnico de SEO & GEO (Para IAs e Buscadores)
+
+> **Quando:** só depois do redesign (as rotas ainda vão mudar). Situação em 09/12/2026: só a Home está no Google; faltam robots.txt, sitemap.xml e título/descrição/canonical por página. Search Console já verificado.
+
+Para garantir indexação máxima tanto no Google tradicional quanto em motores de busca generativa (ChatGPT Search, Perplexity, Claude, Google Gemini):
+
+### 5.1. Formatação BLUF (Bottom Line Up Front)
+- Toda subpágina e artigo inicia com a resposta direta à dúvida do leitor nos primeiros 1 a 2 períodos logo abaixo do `<h1>` ou `<h2>`.
+- Inclusão sistemática de **tabelas comparativas**, listas com marcadores e definições claras de conceitos (o formato preferido por LLMs para extrair respostas sintetizadas).
+
+### 5.2. Dados Estruturados JSON-LD Globais e Específicos
+1. **Páginas Institucionais:** Esquema `Organization`, `LocalBusiness` e `Person` (Matheus Marques, conectando perfis da UFRJ, CRC, LinkedIn via `sameAs`).
+2. **Páginas de Serviço:** Esquema `Service` com descrição formal da oferta, público-alvo e área geográfica de cobertura.
+3. **Páginas de Hub e Spokes:** Esquema `Article` com datas de publicação/modificação, `author`, `publisher`, além de `FAQPage` para as seções de perguntas frequentes.
+
+### 5.3. Configuração de Rastreamento (robots.txt)
+Garantir acesso irrestrito para crawlers generativos:
+- `GPTBot` e `OAI-SearchBot` (OpenAI / ChatGPT)
+- `PerplexityBot` (Perplexity)
+- `ClaudeBot` (Anthropic)
+- `Google-Extended` e `Googlebot` (Google Gemini / Search)
+
+---
+
+## 🏗️ 6. Matriz de Componentes e Estrutura de Arquivos
+
+### 6.1. Componentes Reutilizáveis
+- `src/components/home/HomeHeroHub.tsx` (Hero principal da Home)
+- `src/components/home/HomeTriadSection.tsx` (Apresentação dos 3 serviços)
+- `src/components/home/HomeDiagnosticBanner.tsx` (Chamada para o Diagnóstico Profundo)
+- `src/components/home/HomeNicheGrid.tsx` (Cards de acesso aos 5 nichos)
+- `src/components/niche/NicheHero.tsx` (Hero parametrizado para os 5 nichos)
+- `src/components/niche/NichePainPoints.tsx` (Dores cirúrgicas de cada setor)
+- `src/components/niche/NicheIntelligenceHub.tsx` (Grid de artigos / Spokes do nicho)
+- `src/components/seo/JsonLd.tsx` (Injeção de metadados estruturados dinâmicos)
+
+### 6.2. Páginas Nucleares (`src/pages/`)
+- `HomePage.tsx` (Novo Hub Executivo)
+- `BpoPage.tsx` (`/bpo-financeiro`)
+- `AccountingPage.tsx` (`/contabilidade`)
+- `CfoPage.tsx` (`/cfo-as-a-service`)
+- `DiagnosticPage.tsx` (`/diagnostico`)
+- `HistoryPage.tsx` (`/historia` - já existente e refinada)
+
+### 6.3. Páginas de Nicho (`src/pages/niches/`)
+- `ConstructionNichePage.tsx` (`/construcao-civil`)
+- `BeautyNichePage.tsx` (`/profissionais-da-beleza`)
+- `LegalNichePage.tsx` (`/advogados`)
+- `HealthNichePage.tsx` (`/clinicas-de-saude`)
+- `StartupNichePage.tsx` (`/startups`)
+- `SpokeArticlePage.tsx` (Template universal alimentado por dados de artigos com formatação BLUF e CTA para agendamento do diagnóstico)
+
+---
+
+## 🚀 7. Roteiro de Execução em Fases
+
+1. **Fase 1: Fundação do Hub & Serviços Nucleares (Prioridade Imediata)**
+   - **Nova Home Hub (`/`):** Tríade OECO com preços "a partir de", calculadora de vazamentos, Advocacia em destaque, autoridade do Matheus (Furnas, Lemobs, Carta descrita como em 0.6, sem AUM) e CTA para o Diagnóstico Financeiro (R$ 350, 60 min). Remover a seção dos 50+ parceiros. Aplicar o fio da tecelã.
+   - **Página `/diagnostico`:** sai da Fase 4 e entra aqui, porque o diagnóstico pago precisa de uma página que explique preço, abatimento e fluxo (ver 3.5).
+   - **Página `/bpo-financeiro`:** Conceito didático da sigla (Business Process Outsourcing), dois níveis com preço, escopo operacional padronizado (conciliação bancária rumo à diária, CP com agendamento seguro, CR e régua de cobrança, emissão de NFS-e e relatório de fluxo de caixa mensal) e prazos públicos de 0.4.
+   - **Página `/contabilidade`:** Contabilidade estratégica 100% voltada a Prestadores de Serviços no Simples Nacional (Abertura/Legalização, Fator R, Folha/Pró-labore e Balanço/DRE com rigor acadêmico).
+   - **Página `/cfo-as-a-service`:** Diretoria Financeira executiva seguindo rigorosamente a identidade visual clássica da OECO (tons café, linho, verde institucional e toques bronze/dourado discretos).
+   - **Navegação & Rodapé:** Atualização do `Navbar.tsx` e `CtaFooterSection.tsx` refletindo as 3 frentes de serviço e direcionando o contato para agendamento direto.
+
+2. **Fase 2: Os 5 Hubs de Nicho Estratégicos**
+   - Implementação das landing pages setoriais com proposta de valor sob medida, **começando por Advocacia**:
+     - `/advogados` (Sociedades de advocacia, alvarás e honorários de êxito vs. partidários). **Primeiro.**
+     - `/construcao-civil` (Obras, medições e centros de custo).
+     - Beleza (URL em aberto; ver seção 4) (Salões, estúdios, clínicas de estética e profissionais parceiros da Lei 13.352).
+     - `/clinicas-de-saude` (Clínicas médicas/odonto, glosas TISS/TUSS, Fator R e equiparação).
+     - `/startups` (Tech, runway, burn rate e due diligence para VC/Anjos).
+
+3. **Fase 3: Sistema de Spokes e Inteligência Setorial (SEO & GEO)**
+   - Implementação da rota dinâmica de artigos (`/[nicho]/[slug]`).
+   - Publicação dos primeiros artigos especializados em formato BLUF (Bottom Line Up Front), tabelas comparativas e dados estruturados para ranqueamento no Google e motores de IA (ChatGPT Search, Perplexity, Claude, Gemini).
+   - Loop de links internos (Spoke ➔ Hub do Nicho ➔ Agendamento de Diagnóstico).
+
+4. **Fase 4: Aprofundamento do Diagnóstico Financeiro**
+   - A página `/diagnostico` já foi feita na Fase 1. Aqui entra só o refinamento do formulário de qualificação prévia e do pedido de documentos.
+
+5. **Fase 5: Verificação Técnica, Metadados & Deploy Final**
+   - Validação de rotas no React Router com o handler estático SPA 404.
+   - Teste de compilação rigoroso (`npm run build`).
+   - Verificação de metatags OpenGraph, JSON-LD Schema (Organization, Person, Service) e diretivas do `robots.txt`.
+
+---
+
+## 🧰 8. Ferramentas e onde cada uma entra
+
+| Fase | Ferramenta | Uso |
+|---|---|---|
+| Textos de todas as páginas | Marketing Skills: `copywriting`, `offers`, `pricing` | Escrever a Home, as páginas de serviço e a do diagnóstico pago, respeitando a seção 0 |
+| Estrutura de páginas e menu | Marketing Skills: `site-architecture` | Conferir rotas, menu e links internos antes de criar páginas novas |
+| Visual de cada página | Taste (`design-taste-frontend`) e o verificador `scripts/gate.mjs` | Critérios de qualidade e checagem de "cara de IA". Paleta, fontes, fio da tecelã e fotos reais são os da seção 0.1, não os da skill |
+| Código | Ponytail (`/ponytail`) | Solução mais simples, sem bibliotecas novas |
+| Revisão antes de publicar | Marketing Skills: `cro` e `/ponytail-review` | Conversão da página e revisão do código |
+| SEO (depois do redesign) | Marketing Skills: `seo-audit`, `schema`, `ai-seo` | robots.txt, sitemap, metadados por página, JSON-LD |
+
+**Critério de pronto em cada fase:** a página abre sem erro no celular e no computador, o `npm run build` passa, e o texto não tem nada proibido pela seção 0 (50+ parceiros, diagnóstico gratuito, diagnóstico de "30 min", "1º dia útil", AUM).

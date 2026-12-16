@@ -35,7 +35,7 @@ export const OnboardingSection: React.FC = () => {
     },
     {
       step: '03',
-      title: 'Diagnóstico de Caixa (30 min)',
+      title: 'Diagnóstico de Caixa (60 min)',
       subtitle: 'Reunião de alta densidade',
       description: 'Uma conversa cirúrgica onde analisamos a dor raiz da sua operação: descasamento de caixa, compras sem programação ou falta de conciliação diária.',
       icon: Sliders
@@ -107,9 +107,9 @@ export const OnboardingSection: React.FC = () => {
       step: 'Mês 01 em Diante',
       title: 'Governança & Rituais Perenes',
       subtitle: 'Decisões baseadas em números reais, não em intuição',
-      description: 'No 1º dia útil de cada mês, sua contabilidade recebe os documentos 100% organizados e conciliados. Realizamos a Reunião Mensal Executiva com apresentação do DRE Gerencial, Margem Real por Obra e Projeção de Caixa.',
+      description: 'Até o 10º dia útil de cada mês, fechamos o mês e sua contabilidade recebe os documentos organizados e conciliados. Realizamos a Reunião Mensal Executiva com apresentação do DRE Gerencial, Margem Real por Obra e Projeção de Caixa.',
       deliverables: [
-        'Fechamento contábil no dia 1º útil sem correria',
+        'Fechamento mensal até o 10º dia útil',
         'DRE Gerencial e Margem Real por Projeto/Obra',
         'Reunião Executiva Mensal de Tomada de Decisão'
       ],

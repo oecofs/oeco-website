@@ -543,7 +543,7 @@ export const HistoryPage: React.FC = () => {
                       <span className="text-[#D1B688] text-sm font-semibold">(Aliança Contábil)</span>
                     </h3>
                     <p className="text-sm text-[#FAF8F5]/80 leading-relaxed">
-                      Não competimos com o seu contador. Somos o braço direito dele na trincheira diária, enviando documentos redondos todo dia 1º.
+                      Não competimos com o seu contador. Somos o braço direito dele na trincheira diária, com o mês fechado e os documentos organizados até o 10º dia útil.
                     </p>
                   </div>
 
