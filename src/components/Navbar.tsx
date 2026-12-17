@@ -21,6 +21,7 @@ export const Navbar: React.FC = () => {
 
   const navLinks = [
     { label: 'Início', href: '/' },
+    { label: 'Serviços', href: '/servicos' },
     { label: 'Nossa História', href: '/historia', isSpecial: true },
   ];
 
@@ -94,7 +95,7 @@ export const Navbar: React.FC = () => {
                   onClick={() => openModal()}
                   className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full text-sm sm:text-base font-extrabold tracking-wide shadow-md hover:shadow-lg transition-all duration-200 group bg-[#2C1810] text-[#FAF8F5] hover:bg-[#4F6D46]"
                 >
-                  <span>Diagnóstico de Caixa</span>
+                  <span>Agendar meu diagnóstico</span>
                   <ArrowUpRight className="w-4 h-4 opacity-70 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </button>
               )}
@@ -162,7 +163,7 @@ export const Navbar: React.FC = () => {
                     }}
                     className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl text-sm sm:text-base font-extrabold transition-colors bg-[#2C1810] text-white hover:bg-[#4F6D46]"
                   >
-                    <span>Diagnóstico de Caixa</span>
+                    <span>Agendar meu diagnóstico</span>
                   </button>
                 )}
               </div>

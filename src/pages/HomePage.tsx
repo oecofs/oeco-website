@@ -1,750 +1,325 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence, useScroll } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
-import { 
-  ArrowRight, 
-  ArrowUpRight, 
-  Check, 
-  ChevronRight,
-  Phone,
-  Mail,
-  Instagram
-} from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { motion, useScroll, MotionConfig, useReducedMotion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Phone, Mail, Instagram } from 'lucide-react';
 import { useDiagnosticModal } from '@/context/DiagnosticModalContext';
-import { FinancialCheckup } from '@/components/FinancialCheckup';
+import { FinancialCheckup, type Segment } from '@/components/FinancialCheckup';
+import { section, h2, primaryBtn, secondaryBtn, photo, photoFrame, FaqList, DiagnosticoCta } from '@/components/PageBlocks';
 
-// ==========================================
-// DADOS ESTRUTURAIS: OS 5 NICHOS ESTRATÉGICOS
-// (Advocacia primeiro: segmento prioritário)
-// ==========================================
-interface NicheData {
-  id: string;
-  number: string;
-  title: string;
-  tagline: string;
-  summary: string;
-  deliverables: string[];
-  link: string;
-}
+// Textos aprovados em 17/12/2026 (doc "Texto da nova Home da OECO").
 
-const NICHES_DATA: NicheData[] = [
+const CASES: { id: string; label: string; promise: string; plan: string; segment: Segment | null }[] = [
   {
-    id: 'advogados',
-    number: '01',
-    title: 'Advogados & Sociedades Jurídicas',
-    tagline: 'Equilíbrio de honorários, alvarás segregados e distribuição isenta',
-    summary:
-      'Suavizamos a volatilidade entre honorários de êxito e receitas partidárias mensais. Mantemos a segregação estrita de alvarás de clientes e organizamos a distribuição de lucros com respaldo contábil.',
-    deliverables: [
-      'Segregação mandatória de alvarás e custas em trânsito',
-      'Planejamento de caixa para neutralizar a montanha-russa do êxito judicial',
-      'Distribuição de lucros aos sócios com respaldo contábil'
-    ],
-    link: '/advogados'
+    id: 'comecando',
+    label: 'Sou advogado e estou começando',
+    promise: 'Comece com as notas, os recebimentos e as contas organizados desde o primeiro cliente.',
+    plan: 'OECO Start, R$ 97/mês',
+    segment: 'advocacia',
   },
   {
-    id: 'construcao-civil',
-    number: '02',
-    title: 'Construção Civil & Empreiteiras',
-    tagline: 'Gestão de canteiros, medições e retenções tributárias na fonte',
-    summary:
-      'Eliminamos o abismo financeiro entre a medição física no canteiro e a liquidação do cliente. Estruturamos centros de custos individuais por obra para blindar o fluxo contra duplicidades de compras e passivos de subempreiteiros.',
-    deliverables: [
-      'Centros de custo e DRE segregados por canteiro de obras',
-      'Controle do descasamento temporal entre medição física e caixa',
-      'Auditoria rigorosa de retenções (INSS, ISS e tributos de subempreiteiros)'
-    ],
-    link: '/construcao-civil'
+    id: 'com-clientes',
+    label: 'Sou advogado e já tenho clientes',
+    promise: 'Saiba quanto sobra de cada honorário.',
+    plan: 'BPO Financeiro Operacional',
+    segment: 'advocacia',
   },
   {
-    id: 'clinicas-de-saude',
-    number: '03',
-    title: 'Clínicas de Saúde & Médicos Especialistas',
-    tagline: 'Combate a glosas TISS/TUSS, Fator R e repasses médicos limpos',
-    summary:
-      'Garantimos que o faturamento enviado aos convênios se converta em liquidez bancária real sem perdas invisíveis por glosas. Otimizamos o enquadramento societário e a folha para garantir a menor carga tributária legítima.',
-    deliverables: [
-      'Rastreamento e combate ativo a glosas médicas de operadoras',
-      'Otimização do Fator R e eliminação de bitributação em repasses a terceiros',
-      'Planejamento de fluxo para suportar o ciclo de 60 a 90 dias de convênios'
-    ],
-    link: '/clinicas-de-saude'
+    id: 'escritorio',
+    label: 'Tenho um escritório de advocacia',
+    promise: 'Saiba quanto o escritório lucrou e quanto cada sócio pode retirar.',
+    plan: 'BPO Financeiro Estratégico',
+    segment: 'advocacia',
   },
   {
-    id: 'startups',
-    number: '04',
-    title: 'Startups & Empresas de Tecnologia',
-    tagline: 'Runway dinâmico, Net Burn Rate e governança para Due Diligence',
-    summary:
-      'Traduzimos métricas operacionais em demonstrações financeiras consistentes para conselhos e investidores. Monitoramos o runway e estruturamos o balanço para passar com excelência por auditorias e rodadas de investimento.',
-    deliverables: [
-      'Modelagem e acompanhamento rigoroso de Burn Rate e Runway',
-      'Demonstrações financeiras auditáveis preparadas para Due Diligence',
-      'Parametrização contábil para negócios de software e tecnologia'
-    ],
-    link: '/startups'
+    id: 'outra',
+    label: 'Tenho outro tipo de empresa',
+    promise: 'Saiba quanto do faturamento vira lucro.',
+    plan: 'BPO Financeiro',
+    segment: null,
   },
-  {
-    id: 'profissionais-da-beleza',
-    number: '05',
-    title: 'Profissionais da Beleza & Clínicas de Estética',
-    tagline: 'Lei Salão-Parceiro, conciliação de cartões e precificação real',
-    summary:
-      'Substituímos o amadorismo da mistura entre conta pessoal e da empresa por regras claras de divisão. Aplicamos a Lei Salão-Parceiro para tributar apenas a cota-parte legítima do salão e estancar sangrias em taxas de antecipação.',
-    deliverables: [
-      'Emissão correta e blindagem fiscal sob a Lei 13.352/2016 (Salão-Parceiro)',
-      'Conciliação cirúrgica de adquirentes de cartão e taxas de antecipação',
-      'Matemática de precificação com custo real de produto e tempo de atendimento'
-    ],
-    link: '/profissionais-da-beleza'
-  }
 ];
+
+const LEDGER = [
+  { label: 'Alvará a repassar ao cliente', value: '− R$ 42.000' },
+  { label: 'Impostos do mês', value: '− R$ 9.000' },
+  { label: 'Contas e salários até o fim do mês', value: '− R$ 17.000' },
+];
+
+const MONTH = [
+  { day: 'Dia 5', text: 'O alvará caiu na conta. Quanto disso é do cliente?' },
+  { day: 'Dia 12', text: 'A nota do honorário saiu às 23h, depois da audiência.' },
+  { day: 'Dia 20', text: 'Uma conta venceu na semana do júri. Juros e multa.' },
+  { day: 'Dia 30', text: 'O saldo parece bom, mas ninguém sabe dizer se o mês deu lucro.' },
+];
+
+const RESULTS = [
+  ['Você entende os seus números', 'O relatório do mês vem em linguagem simples: o que mudou, por quê e o que decidir.'],
+  ['Você descobre onde o lucro escapa', 'Honorário sem cobrança, juros, taxas e custas que não voltaram ficam à vista.'],
+  ['Você sabe quanto cobrar', 'Cada serviço com o seu custo e a sua margem: dá para ver se o honorário paga o trabalho.'],
+  ['Você sabe quanto pode retirar', 'A retirada dos sócios passa a sair do resultado, sem apertar o caixa.'],
+  ['O dinheiro do cliente fica no lugar dele', 'Alvarás, repasses e custas controlados no módulo jurídico do sistema.'],
+  ['O financeiro anda sem você empurrar', 'Os gargalos da rotina são resolvidos, e o seu contador recebe tudo pronto.'],
+];
+
+const FAQ = [
+  ['Já tenho contador. Preciso da OECO?', 'Contabilidade e gestão financeira se completam. O contador cuida das obrigações fiscais; a OECO cuida da rotina do dinheiro e do resultado do mês, e entrega tudo organizado para ele.'],
+  ['Como é definido o preço?', 'Cada escritório recebe, paga e cresce de um jeito. Por isso o serviço é montado a partir do diagnóstico, e o valor é definido junto com você.'],
+  ['A OECO mexe no meu dinheiro?', 'A OECO prepara os pagamentos no seu banco e você aprova. Não sacamos nem assinamos.'],
+  ['E o sigilo dos dados dos meus clientes?', 'Os dados do seu escritório e dos seus clientes são usados apenas para prestar o serviço e tratados conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018). Cada pessoa da equipe acessa só os clientes com quem trabalha, e o contrato tem cláusula de confidencialidade. A OECO só fala com os seus clientes se você contratar a cobrança, e do jeito que vocês combinarem.'],
+  ['Vai me dar trabalho no começo?', 'A implantação leva 30 dias, com revisão no fim do primeiro mês. Você participa da reunião de início e libera os acessos; o resto fica com a gente.'],
+  ['Estou começando. A OECO é para mim?', 'Sim. O OECO Start organiza o financeiro desde o primeiro cliente, por R$ 97 por mês. Quando o escritório crescer, o diagnóstico mostra o próximo passo.'],
+  ['Vocês atendem outros tipos de empresa?', 'Sim. Atendemos também empresas de serviços, clínicas e comércio. O check-up tem perguntas para cada caso.'],
+  ['O que é BPO financeiro?', 'BPO financeiro é passar a rotina do financeiro para uma empresa especializada: contas a pagar e a receber, notas, conciliação bancária e relatórios. O dono continua decidindo e aprovando os pagamentos; a operação fica com a equipe de fora.'],
+  ['Qual a diferença entre BPO financeiro e contabilidade?', 'A contabilidade cuida das obrigações com o governo: impostos, folha e balanço. O BPO financeiro cuida do dinheiro no dia a dia e mostra o resultado do mês para o dono decidir. Os dois se completam, e a OECO entrega tudo organizado ao contador.'],
+  ['Como funciona o BPO financeiro para escritório de advocacia?', 'Além da rotina comum, o escritório precisa controlar o que não é dele: alvarás a repassar, repasses e custas adiantadas. A OECO faz esse controle no módulo jurídico do sistema e mostra quanto sobra de cada honorário.'],
+  ['Quanto custa um BPO financeiro?', 'Depende do volume e da complexidade de cada escritório. Por isso a OECO define o valor depois do diagnóstico.'],
+  ['O que é CFO as a Service?', 'É ter um diretor financeiro sem contratar um em tempo integral. Ele ajuda a definir quanto cobrar, metas, indicadores e decisões de crescimento, e prepara os números para sócios e investidores.'],
+];
+
+const WovenThread: React.FC = () => {
+  const still = useReducedMotion();
+  const strand = (d: string, color: string, delay: number) => (
+    <motion.path
+      d={d}
+      fill="none"
+      stroke={color}
+      strokeWidth={2}
+      strokeLinecap="round"
+      initial={{ pathLength: still ? 1 : 0 }}
+      animate={{ pathLength: 1 }}
+      transition={{ duration: 1.8, delay, ease: 'easeInOut' }}
+    />
+  );
+  return (
+    <svg aria-hidden viewBox="0 0 600 40" className="mx-auto my-8 w-full max-w-md h-8">
+      {strand('M10 20 C 85 0, 165 40, 240 20 S 390 0, 465 20 S 560 40, 590 20', '#1E3A2B', 0.5)}
+      {strand('M10 20 C 85 40, 165 0, 240 20 S 390 40, 465 20 S 560 0, 590 20', '#B89758', 0.8)}
+    </svg>
+  );
+};
 
 export const HomePage: React.FC = () => {
   const { openModal } = useDiagnosticModal();
-  const navigate = useNavigate();
   const { scrollYProgress } = useScroll();
-  const [activeNiche, setActiveNiche] = useState<string>('advogados');
+  const [activeCase, setActiveCase] = useState<string | null>(null);
+  const [checkupSegment, setCheckupSegment] = useState<Segment | null>(null);
+  const [checkupKey, setCheckupKey] = useState(0);
 
-  const selectedNicheData = NICHES_DATA.find((n) => n.id === activeNiche) || NICHES_DATA[0];
+  const chosen = CASES.find((c) => c.id === activeCase);
 
-  const scrollToProtocol = () => {
-    const el = document.getElementById('check-up');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+  const startCheckup = (segment: Segment | null = null) => {
+    setCheckupSegment(segment);
+    setCheckupKey((k) => k + 1); // reinicia o check-up já no perfil escolhido
+    document.getElementById('check-up')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <div className="min-h-screen bg-[#F9F7F2] text-[#1C1917] selection:bg-[#1E3A2B] selection:text-white relative">
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[#F9F7F2] text-[#1C1917] selection:bg-[#1E3A2B] selection:text-white relative">
 
-      {/* O fio da tecelã: uma linha que se tece enquanto o leitor desce e liga as seções */}
-      <div aria-hidden className="hidden lg:block fixed left-6 top-0 h-screen w-px bg-[#E5E0D8] z-10 pointer-events-none">
-        <motion.div className="w-px h-full bg-[#1E3A2B] origin-top" style={{ scaleY: scrollYProgress }} />
-      </div>
-      
-      {/* ============================================================ */}
-      {/* DOBRA 1: HERO MONUMENTAL 100% EDITORIAL & LIMPO              */}
-      {/* ============================================================ */}
-      <section className="relative pt-32 pb-24 md:pt-44 md:pb-36 px-4 sm:px-6 lg:px-12 border-b border-[#E5E0D8]">
-        <div className="max-w-5xl mx-auto text-center space-y-8">
-          
-          {/* Título Imponente Centralizado */}
-          <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-normal tracking-tight text-[#1C1917] leading-[1.08] max-w-4xl mx-auto">
-            Seu financeiro precisa de <span className="italic font-normal text-[#1E3A2B]">comando executivo</span>, não de improviso operacional.
-          </h1>
-
-          {/* Manifesto / Subtítulo */}
-          <p className="text-lg sm:text-2xl text-[#4A443E] max-w-3xl mx-auto font-light leading-relaxed">
-            Ajudamos empresas a organizar as finanças, entender os resultados e decidir com informação confiável. Rotina financeira, contabilidade e direção estratégica sob o mesmo teto.
-          </p>
-
-          {/* Botões de Ação Centralizados */}
-          <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button
-              onClick={() => openModal()}
-              size="lg"
-              className="w-full sm:w-auto bg-[#1C1917] hover:bg-[#1E3A2B] text-[#F9F7F2] px-8 py-7 text-sm font-semibold tracking-wide rounded-none border border-[#1C1917] transition-all duration-300 flex items-center justify-center gap-3 group shadow-xs cursor-pointer"
-            >
-              <span>Agendar Diagnóstico (60 min · R$ 350)</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Button>
-
-            <button
-              type="button"
-              onClick={scrollToProtocol}
-              className="w-full sm:w-auto px-6 py-4 text-sm font-medium text-[#4A443E] hover:text-[#1C1917] transition-colors flex items-center justify-center gap-2 border border-transparent hover:border-[#E5E0D8] cursor-pointer"
-            >
-              <span>Fazer o check-up (2 min)</span>
-              <span className="text-[#8C8275]">↓</span>
-            </button>
-          </div>
-
+        {/* O fio da tecelã: uma linha que se tece enquanto o leitor desce e liga as seções */}
+        <div aria-hidden className="hidden lg:block fixed left-6 top-0 h-screen w-px bg-[#E5E0D8] z-10 pointer-events-none">
+          <motion.div className="w-px h-full bg-[#1E3A2B] origin-top" style={{ scaleY: scrollYProgress }} />
         </div>
-      </section>
 
-      <FinancialCheckup />
+        {/* 1. TOPO */}
+        <section className="relative overflow-hidden pt-32 pb-20 md:pt-44 md:pb-28 px-5 sm:px-6 lg:px-12 border-b border-[#E5E0D8]">
+          <motion.div
+            className="max-w-5xl mx-auto text-center"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: 'easeOut' }}
+          >
+            <p className="inline-block rounded-full border border-[#1E3A2B]/25 px-4 py-2 text-xs sm:text-sm uppercase tracking-[0.16em] font-bold text-[#1E3A2B]">
+              BPO Financeiro para advogados e escritórios de advocacia
+            </p>
+            <h1 className="font-serif text-[3.2rem] sm:text-7xl lg:text-[5.5rem] font-normal tracking-tight leading-[1.02] mt-8">
+              Faturamento é vaidade
+              <br />
+              <span className="italic text-[#1E3A2B]">Lucro é sanidade</span>
+            </h1>
+            <WovenThread />
+            <p className="text-xl sm:text-2xl text-[#3F3A35] max-w-3xl mx-auto leading-relaxed">
+              Com o Método OECO, você entende os números do escritório, descobre onde o lucro escapa e sabe quanto cobrar e retirar.
+            </p>
+            <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+              <button type="button" onClick={() => openModal()} className={`${primaryBtn} w-full sm:w-auto`}>
+                Agendar meu diagnóstico
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </button>
+              <button type="button" onClick={() => startCheckup()} className={`${secondaryBtn} w-full sm:w-auto`}>
+                Fazer o check-up (2 min)
+              </button>
+            </div>
+          </motion.div>
 
-      {/* ============================================================ */}
-      {/* DOBRA 2: O ENSAIO DOS DOIS MODELOS (O FIM DA FRAGMENTAÇÃO)   */}
-      {/* ============================================================ */}
-      <section className="py-24 md:py-32 px-4 sm:px-6 lg:px-12 border-b border-[#E5E0D8]">
-        <div className="max-w-6xl mx-auto">
-          
-          <div className="max-w-2xl mb-16">
-            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#1E3A2B]">
-              O Ensaio dos Dois Modelos
-            </span>
-            <h2 className="font-serif text-3xl sm:text-5xl font-normal text-[#1C1917] tracking-tight mt-3 leading-tight">
-              Por que a gestão financeira fragmentada sangra as empresas?
-            </h2>
-            <p className="text-[#666057] text-base font-light mt-4 leading-relaxed">
-              A maioria das empresas de serviços não quebra por falta de vendas ou de competência técnica. Quebram pelo isolamento entre quem movimenta o dinheiro, quem mede os impostos e quem decide o futuro.
+          <div className="max-w-4xl mx-auto mt-16">
+            <h2 className="font-serif text-2xl text-center text-[#1C1917]">Qual é o seu caso?</h2>
+            <div className="grid sm:grid-cols-2 gap-3 mt-6">
+              {CASES.map((c) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  aria-pressed={activeCase === c.id}
+                  onClick={() => setActiveCase(c.id)}
+                  className={`text-left px-6 py-5 rounded-2xl border transition-all hover:-translate-y-0.5 cursor-pointer ${
+                    activeCase === c.id
+                      ? 'border-[#1E3A2B] bg-white text-[#1C1917]'
+                      : 'border-[#E5E0D8] hover:border-[#1E3A2B] hover:bg-white text-[#1C1917]'
+                  }`}
+                >
+                  {c.label}
+                </button>
+              ))}
+            </div>
+            {chosen && (
+              <motion.div
+                key={chosen.id}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mt-4 rounded-3xl border border-[#E5E0D8] bg-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5"
+              >
+                <div>
+                  <p className="font-serif text-xl text-[#1C1917]">{chosen.promise}</p>
+                  <p className="text-sm text-[#5F5850] mt-2">Indicado para você: {chosen.plan}</p>
+                </div>
+                <button type="button" onClick={() => startCheckup(chosen.segment)} className={`${primaryBtn} shrink-0`}>
+                  Começar o check-up
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </button>
+              </motion.div>
+            )}
+          </div>
+        </section>
+
+        {/* 2. O SALDO QUE SE DESFAZ */}
+        <section className={section}>
+          <div className="max-w-3xl mx-auto">
+            <h2 className={h2}>R$ 84.000 na conta. Quanto disso é do escritório?</h2>
+            <div className="mt-12 rounded-3xl border border-[#E5E0D8] bg-white p-6 sm:p-10 shadow-[0_24px_60px_-32px_rgba(28,25,23,0.35)] font-mono text-sm sm:text-base">
+              <p className="text-xs uppercase tracking-[0.2em] text-[#8C8275] font-sans mb-6">Exemplo ilustrativo</p>
+              <div className="flex justify-between pb-4 border-b border-[#E5E0D8]">
+                <span>Saldo na conta</span>
+                <span>R$ 84.000</span>
+              </div>
+              {LEDGER.map((l) => (
+                <div key={l.label} className="flex justify-between gap-4 py-4 border-b border-[#E5E0D8] text-[#4A443E]">
+                  <span>{l.label}</span>
+                  <span className="shrink-0">{l.value}</span>
+                </div>
+              ))}
+              <div className="flex justify-between pt-5 text-[#1E3A2B] font-bold">
+                <span>Do escritório, de verdade</span>
+                <span>R$ 16.000</span>
+              </div>
+            </div>
+            <p className="mt-8 text-lg text-[#4A443E] leading-relaxed">
+              Saldo alto não quer dizer mês bom. A OECO mostra o que é do escritório, o que é de terceiros e quanto o mês realmente deixou de lucro.
             </p>
           </div>
+        </section>
 
-          {/* Livro Aberto / Tabela de Ledger Comparativa */}
-          <div className="grid grid-cols-1 md:grid-cols-2 border border-[#E5E0D8] bg-white divide-y md:divide-y-0 md:divide-x divide-[#E5E0D8]">
-            
-            {/* Lado Esquerdo: A Fragmentação Comum */}
-            <div className="p-8 sm:p-12 space-y-8 bg-[#FBF9F5]">
-              <div className="flex items-center justify-between pb-4 border-b border-[#E5E0D8]">
-                <span className="text-xs uppercase tracking-widest font-bold text-[#8C3A3A]">
-                  O Cenário Fragmentado Tradicional
-                </span>
-                <span className="text-xs text-[#8C3A3A] font-mono">01 / VULNERABILIDADE</span>
-              </div>
-
-              <div className="space-y-6">
-                <div className="space-y-2">
-                  <h3 className="text-lg font-semibold text-[#1C1917]">Cegueira Operacional & Conciliação Tardia</h3>
-                  <p className="text-sm text-[#666057] leading-relaxed">
-                    Extratos bancários conciliados com semanas de atraso. O sócio nunca sabe o saldo real disponível e descobre rombos apenas quando o caixa fica negativo.
-                  </p>
-                </div>
-
-                <div className="space-y-2">
-                  <h3 className="text-lg font-semibold text-[#1C1917]">Contabilidade de Balcão e Distante</h3>
-                  <p className="text-sm text-[#666057] leading-relaxed">
-                    Um contador que se limita a emitir guias no fim do mês sem entender o modelo de negócio, repassando relatórios burocráticos sem valor estratégico.
-                  </p>
-                </div>
-
-                <div className="space-y-2">
-                  <h3 className="text-lg font-semibold text-[#1C1917]">Mistura Crônica entre PF e PJ</h3>
-                  <p className="text-sm text-[#666057] leading-relaxed">
-                    Despesas particulares pagas diretamente pela conta da empresa, gerando insegurança societária, ausência de pró-labore fixo e risco fiscal perante a Receita.
-                  </p>
-                </div>
-
-                <div className="space-y-2">
-                  <h3 className="text-lg font-semibold text-[#1C1917]">Decisões Guiadas por Intuição</h3>
-                  <p className="text-sm text-[#666057] leading-relaxed">
-                    Contratações, precificação e retiradas definidas sem orçamento prévio ou modelagem de cenários, transformando cada mês em uma aposta incerta.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Lado Direito: A Sinergia Integrada OECO */}
-            <div className="p-8 sm:p-12 space-y-8 bg-white">
-              <div className="flex items-center justify-between pb-4 border-b border-[#E5E0D8]">
-                <span className="text-xs uppercase tracking-widest font-bold text-[#1E3A2B]">
-                  O Modelo Integrado OECO
-                </span>
-                <span className="text-xs text-[#1E3A2B] font-mono">02 / GOVERNANÇA</span>
-              </div>
-
-              <div className="space-y-6">
-                <div className="space-y-2">
-                  <h3 className="text-lg font-semibold text-[#1C1917]">Esteira Diária de Caixa Rigorosa</h3>
-                  <p className="text-sm text-[#666057] leading-relaxed">
-                    Conciliação bancária em rotina fixa (com a meta de chegar à diária), contas a pagar agendadas sem poder de saque e emissão rápida de notas fiscais sem gargalos.
-                  </p>
-                </div>
-
-                <div className="space-y-2">
-                  <h3 className="text-lg font-semibold text-[#1C1917]">Contabilidade Alimentada pela Rotina</h3>
-                  <p className="text-sm text-[#666057] leading-relaxed">
-                    A contabilidade recebe o mês fechado e organizado até o 10º dia útil. Demonstrações com rigor técnico e distribuição de lucros aos sócios com respaldo contábil.
-                  </p>
-                </div>
-
-                <div className="space-y-2">
-                  <h3 className="text-lg font-semibold text-[#1C1917]">Separação Estrita de Patrimônio</h3>
-                  <p className="text-sm text-[#666057] leading-relaxed">
-                    Pró-labore fixo e transparente para os sócios. O caixa da empresa permanece protegido para reinvestimento e capital de giro sustentável.
-                  </p>
-                </div>
-
-                <div className="space-y-2">
-                  <h3 className="text-lg font-semibold text-[#1C1917]">Diretoria de C-Level & Comitê Mensal</h3>
-                  <p className="text-sm text-[#666057] leading-relaxed">
-                    Orçamento dinâmico para os próximos 12 meses e reuniões mensais com os sócios para analisar margens, rentabilidade e direcionar a expansão.
-                  </p>
-                </div>
-              </div>
-            </div>
-
+        {/* 3. O MÊS DE QUEM CUIDA SOZINHO */}
+        <section className={`${section} bg-[#F4F1EA]`}>
+          <div className="max-w-3xl mx-auto">
+            <h2 className={h2}>Um mês comum no escritório</h2>
+            <ol className="mt-12 border-l border-[#1E3A2B]">
+              {MONTH.map((m) => (
+                <li key={m.day} className="pl-6 sm:pl-8 pb-10 last:pb-0 relative">
+                  <span aria-hidden className="absolute -left-[4px] top-2 w-[7px] h-[7px] rounded-full bg-[#1E3A2B]" />
+                  <p className="text-xs uppercase tracking-[0.2em] font-bold text-[#1E3A2B]">{m.day}</p>
+                  <p className="font-serif text-xl sm:text-2xl text-[#1C1917] mt-2">{m.text}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-12 text-lg text-[#4A443E]">Cada tarefa toma pouco tempo. Somadas, quanto custam do seu mês?</p>
           </div>
+        </section>
 
-        </div>
-      </section>
+        {/* 4. CHECK-UP */}
+        <FinancialCheckup key={checkupKey} initialSegment={checkupSegment} />
 
-      {/* ============================================================ */}
-      {/* DOBRA 3: A TRÍADE OECO (OS TRÊS CAPÍTULOS DE SERVIÇO)       */}
-      {/* ============================================================ */}
-      <section id="protocolo-triade" className="py-24 md:py-32 px-4 sm:px-6 lg:px-12 border-b border-[#E5E0D8] bg-[#F4F1EA]">
-        <div className="max-w-6xl mx-auto">
-          
-          <div className="max-w-2xl mb-16">
-            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#1E3A2B]">
-              A Arquitetura de Soluções
-            </span>
-            <h2 className="font-serif text-3xl sm:text-5xl font-normal text-[#1C1917] tracking-tight mt-3">
-              Três frentes de atuação sob a mesma governança
-            </h2>
-            <p className="text-[#666057] text-base font-light mt-4 leading-relaxed">
-              Estruturamos sua empresa em três pilares complementares. Cada capítulo resolve uma camada da sua estrutura financeira, da rotina diária ao conselho de sócios. Os valores são de partida: o preço final é definido depois do diagnóstico.
-            </p>
-          </div>
-
-          {/* Grid dos 3 Capítulos com Borda de Livro-Razão */}
-          <div className="grid grid-cols-1 md:grid-cols-3 border border-[#E5E0D8] bg-white divide-y md:divide-y-0 md:divide-x divide-[#E5E0D8]">
-            
-            {/* Capítulo I: BPO Financeiro */}
-            <div className="p-8 sm:p-10 flex flex-col justify-between space-y-8">
-              <div className="space-y-6">
-                <div className="flex items-center justify-between pb-4 border-b border-[#E5E0D8]">
-                  <span className="font-serif text-2xl font-normal text-[#1C1917]">Capítulo I</span>
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-[#1E3A2B] bg-[#EBF0EC] px-2.5 py-1">
-                    Operação Diária
-                  </span>
-                </div>
-
-                <div>
-                  <h3 className="font-serif text-2xl text-[#1C1917] font-normal">
-                    BPO Financeiro
-                  </h3>
-                  <p className="text-xs uppercase tracking-wider text-[#78716C] font-semibold mt-1">
-                    Terceirização da Esteira Operacional
-                  </p>
-                  <p className="font-serif text-lg text-[#1E3A2B] mt-3">
-                    a partir de R$ 700/mês
-                  </p>
-                </div>
-
-                <p className="text-xs text-[#666057] leading-relaxed">
-                  Assumimos a rotina financeira diária do seu negócio para libertar seu tempo executivo e garantir precisão cirúrgica de saldo:
-                </p>
-
-                <ul className="space-y-3 text-xs text-[#332F2B]">
-                  <li className="flex items-start gap-2.5">
-                    <Check className="w-3.5 h-3.5 text-[#1E3A2B] shrink-0 mt-0.5" />
-                    <span><strong>Emissão de Notas Fiscais:</strong> emissão ágil de NFS-e sem erros e em conformidade tributária.</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <Check className="w-3.5 h-3.5 text-[#1E3A2B] shrink-0 mt-0.5" />
-                    <span><strong>Conciliação bancária:</strong> extratos, cartões e contas conferidos em rotina fixa, rumo à conciliação diária.</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <Check className="w-3.5 h-3.5 text-[#1E3A2B] shrink-0 mt-0.5" />
-                    <span><strong>Contas a Pagar seguro:</strong> agendamento bancário sem poder de assinatura ou saque.</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <Check className="w-3.5 h-3.5 text-[#1E3A2B] shrink-0 mt-0.5" />
-                    <span><strong>Cobrança preventiva:</strong> gestão do contas a receber e redução da inadimplência.</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="pt-6 border-t border-[#E5E0D8]">
-                <button
-                  type="button"
-                  onClick={() => navigate('/bpo-financeiro')}
-                  className="w-full py-3.5 px-4 text-xs font-semibold uppercase tracking-wider text-[#1C1917] hover:bg-[#F9F7F2] border border-[#E5E0D8] transition-colors flex items-center justify-between cursor-pointer"
-                >
-                  <span>Ver Detalhes do BPO</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-
-            {/* Capítulo II: Inteligência Contábil */}
-            <div className="p-8 sm:p-10 flex flex-col justify-between space-y-8 bg-[#FAF8F5]">
-              <div className="space-y-6">
-                <div className="flex items-center justify-between pb-4 border-b border-[#E5E0D8]">
-                  <span className="font-serif text-2xl font-normal text-[#1C1917]">Capítulo II</span>
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-[#1E3A2B] bg-[#EBF0EC] px-2.5 py-1">
-                    Conformidade & Fisco
-                  </span>
-                </div>
-
-                <div>
-                  <h3 className="font-serif text-2xl text-[#1C1917] font-normal">
-                    Inteligência Contábil
-                  </h3>
-                  <p className="text-xs uppercase tracking-wider text-[#78716C] font-semibold mt-1">
-                    Demonstrações com Extremo Rigor Técnico
-                  </p>
-                  <p className="font-serif text-lg text-[#1E3A2B] mt-3">
-                    em combo com o BPO, a partir de R$ 1.300/mês
-                  </p>
-                </div>
-
-                <p className="text-xs text-[#666057] leading-relaxed">
-                  Conformidade fiscal proativa focada na verdade econômica dos fatos e na proteção patrimonial dos sócios:
-                </p>
-
-                <ul className="space-y-3 text-xs text-[#332F2B]">
-                  <li className="flex items-start gap-2.5">
-                    <Check className="w-3.5 h-3.5 text-[#1E3A2B] shrink-0 mt-0.5" />
-                    <span><strong>Demonstrações contábeis auditáveis:</strong> Balanço Patrimonial e DRE que refletem a margem real.</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <Check className="w-3.5 h-3.5 text-[#1E3A2B] shrink-0 mt-0.5" />
-                    <span><strong>Distribuição de lucros:</strong> respaldo contábil para as retiradas dos sócios.</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <Check className="w-3.5 h-3.5 text-[#1E3A2B] shrink-0 mt-0.5" />
-                    <span><strong>Engenharia tributária do Fator R:</strong> redução legal de alíquotas com base na folha.</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <Check className="w-3.5 h-3.5 text-[#1E3A2B] shrink-0 mt-0.5" />
-                    <span><strong>Integração com o BPO:</strong> mês fechado e organizado até o 10º dia útil.</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="pt-6 border-t border-[#E5E0D8]">
-                <button
-                  type="button"
-                  onClick={() => openModal()}
-                  className="w-full py-3.5 px-4 text-xs font-semibold uppercase tracking-wider text-[#1C1917] hover:bg-[#F9F7F2] border border-[#E5E0D8] transition-colors flex items-center justify-between cursor-pointer"
-                >
-                  <span>Avaliar Inteligência Contábil</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-
-            {/* Capítulo III: CFO as a Service */}
-            <div className="p-8 sm:p-10 flex flex-col justify-between space-y-8">
-              <div className="space-y-6">
-                <div className="flex items-center justify-between pb-4 border-b border-[#E5E0D8]">
-                  <span className="font-serif text-2xl font-normal text-[#1C1917]">Capítulo III</span>
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-[#1E3A2B] bg-[#EBF0EC] px-2.5 py-1">
-                    C-Level Executivo
-                  </span>
-                </div>
-
-                <div>
-                  <h3 className="font-serif text-2xl text-[#1C1917] font-normal">
-                    CFO as a Service
-                  </h3>
-                  <p className="text-xs uppercase tracking-wider text-[#78716C] font-semibold mt-1">
-                    Diretoria Financeira Estratégica
-                  </p>
-                  <p className="font-serif text-lg text-[#1E3A2B] mt-3">
-                    a partir de R$ 3.000/mês
-                  </p>
-                </div>
-
-                <p className="text-xs text-[#666057] leading-relaxed">
-                  Sofisticação estratégica e governança executiva de grandes corporações ao alcance do seu negócio:
-                </p>
-
-                <ul className="space-y-3 text-xs text-[#332F2B]">
-                  <li className="flex items-start gap-2.5">
-                    <Check className="w-3.5 h-3.5 text-[#1E3A2B] shrink-0 mt-0.5" />
-                    <span><strong>Planejamento orçamentário anual:</strong> metas de receita, despesas e forecast contínuo.</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <Check className="w-3.5 h-3.5 text-[#1E3A2B] shrink-0 mt-0.5" />
-                    <span><strong>Comitê executivo mensal:</strong> reunião formal com os sócios para cobrança e decisões.</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <Check className="w-3.5 h-3.5 text-[#1E3A2B] shrink-0 mt-0.5" />
-                    <span><strong>Modelagem de cenários e valuation:</strong> previsibilidade de crescimento e sensibilidade de margem.</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <Check className="w-3.5 h-3.5 text-[#1E3A2B] shrink-0 mt-0.5" />
-                    <span><strong>Dossiês para bancos & fundos:</strong> preparação para captação e redução de taxas bancárias.</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="pt-6 border-t border-[#E5E0D8]">
-                <button
-                  type="button"
-                  onClick={() => openModal()}
-                  className="w-full py-3.5 px-4 text-xs font-semibold uppercase tracking-wider text-[#1C1917] hover:bg-[#F9F7F2] border border-[#E5E0D8] transition-colors flex items-center justify-between cursor-pointer"
-                >
-                  <span>Conhecer CFO as a Service</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* ============================================================ */}
-      {/* DOBRA 4: ÍNDICE SETORIAL INTERATIVO (5 NICHOS EM ORDEM)     */}
-      {/* ============================================================ */}
-      <section className="py-24 md:py-32 px-4 sm:px-6 lg:px-12 border-b border-[#E5E0D8]">
-        <div className="max-w-6xl mx-auto">
-          
-          <div className="max-w-2xl mb-16">
-            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#1E3A2B]">
-              Índice Setorial
-            </span>
-            <h2 className="font-serif text-3xl sm:text-5xl font-normal text-[#1C1917] tracking-tight mt-3">
-              Soluções desenhadas para a realidade do seu segmento
-            </h2>
-            <p className="text-[#666057] text-base font-light mt-4 leading-relaxed">
-              Não acreditamos em soluções genéricas de gaveta. Entendemos as particularidades tributárias, os ciclos de faturamento e as dores específicas de cada mercado de serviços.
-            </p>
-          </div>
-
-          {/* Ledger Master/Detail Layout */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 border border-[#E5E0D8] bg-white">
-            
-            {/* Coluna 1: Lista Seletora (Master) */}
-            <div className="lg:col-span-5 divide-y divide-[#E5E0D8] border-b lg:border-b-0 lg:border-r border-[#E5E0D8]">
-              {NICHES_DATA.map((niche) => {
-                const isSelected = niche.id === activeNiche;
-                return (
-                  <button
-                    key={niche.id}
-                    type="button"
-                    onClick={() => setActiveNiche(niche.id)}
-                    className={`w-full text-left p-6 sm:p-7 transition-all flex items-start justify-between gap-4 cursor-pointer ${
-                      isSelected
-                        ? 'bg-[#1C1917] text-[#F9F7F2]'
-                        : 'bg-white hover:bg-[#F9F7F2] text-[#1C1917]'
-                    }`}
-                  >
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-3">
-                        <span className={`text-xs font-mono font-bold ${isSelected ? 'text-[#B89758]' : 'text-[#78716C]'}`}>
-                          {niche.number}
-                        </span>
-                        <h4 className="font-serif text-lg font-normal tracking-tight">
-                          {niche.title}
-                        </h4>
-                      </div>
-                      <p className={`text-xs leading-normal line-clamp-1 ${isSelected ? 'text-[#D6D0C7]' : 'text-[#78716C]'}`}>
-                        {niche.tagline}
-                      </p>
-                    </div>
-
-                    <ChevronRight className={`w-4 h-4 shrink-0 mt-1 transition-transform ${isSelected ? 'text-[#B89758] translate-x-1' : 'text-[#A8A29E]'}`} />
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Coluna 2: Detalhe Editorial do Nicho Selecionado (Detail) */}
-            <div className="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-between space-y-8 bg-white min-h-[460px]">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={selectedNicheData.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.25 }}
-                  className="space-y-6"
-                >
-                  <div className="flex items-center justify-between pb-4 border-b border-[#E5E0D8]">
-                    <span className="text-xs uppercase font-mono tracking-widest text-[#78716C]">
-                      PROVEDORIA SETORIAL • OECO
-                    </span>
-                    <span className="text-xs font-mono font-bold text-[#1E3A2B]">
-                      {selectedNicheData.number} / 05
-                    </span>
-                  </div>
-
-                  <div>
-                    <h3 className="font-serif text-2xl sm:text-3xl text-[#1C1917] font-normal">
-                      {selectedNicheData.title}
-                    </h3>
-                    <p className="text-xs uppercase tracking-wider text-[#1E3A2B] font-semibold mt-1">
-                      {selectedNicheData.tagline}
-                    </p>
-                  </div>
-
-                  <p className="text-sm text-[#4A443E] font-light leading-relaxed">
-                    {selectedNicheData.summary}
-                  </p>
-
-                  <div className="space-y-3 pt-2">
-                    <span className="text-xs uppercase tracking-widest text-[#78716C] font-semibold block">
-                      Entregáveis Estruturais no Nicho:
-                    </span>
-                    <ul className="space-y-2.5">
-                      {selectedNicheData.deliverables.map((item, idx) => (
-                        <li key={idx} className="flex items-start gap-2.5 text-xs text-[#2A2624]">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#1E3A2B] shrink-0 mt-1.5" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-
-              <div className="pt-6 border-t border-[#E5E0D8] flex items-center justify-between">
-                <button
-                  type="button"
-                  onClick={() => openModal()}
-                  className="inline-flex items-center gap-2 text-xs uppercase tracking-wider font-bold text-[#1E3A2B] hover:text-[#14281D] cursor-pointer"
-                >
-                  <span>Solicitar Diagnóstico para este setor</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* ============================================================ */}
-      {/* DOBRA 5: A LINHA DO FUNDADOR (PERFIL EDITORIAL HUMANO & SÓBRIO) */}
-      {/* ============================================================ */}
-      <section className="py-24 md:py-32 px-4 sm:px-6 lg:px-12 border-b border-[#E5E0D8] bg-[#F4F1EA]">
-        <div className="max-w-6xl mx-auto">
-          
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            
-            {/* Foto de Retrato Autêntica (Col 5) */}
+        {/* 5. O QUE MUDA */}
+        <section className={section}>
+          <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <div className="lg:col-span-5">
-              <div className="border border-[#E5E0D8] bg-white p-3 sm:p-4 shadow-sm">
-                <div className="aspect-3/4 overflow-hidden bg-[#ECE8E0]">
-                  <img
-                    src="/images/calm-sofa.jpg"
-                    alt="Matheus Marques • Fundador da OECO"
-                    className="w-full h-full object-cover object-center"
-                  />
-                </div>
+              <h2 className={h2}>O que muda quando a OECO entra</h2>
+            </div>
+            <ol className="lg:col-span-7 divide-y divide-[#E5E0D8] border-y border-[#E5E0D8]">
+              {RESULTS.map(([title, text], i) => (
+                <li key={title} className="py-8 flex gap-6">
+                  <span className="font-serif text-4xl text-[#B89758] leading-none w-10 shrink-0">{i + 1}</span>
+                  <div>
+                    <h3 className="font-serif text-2xl text-[#1C1917]">{title}</h3>
+                    <p className="text-[#4A443E] mt-2 leading-relaxed">{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+
+        {/* 7. BPO FINANCEIRO E CFO AS A SERVICE (resumo; o completo fica em /servicos) */}
+        <section className={section}>
+          <div className="max-w-6xl mx-auto">
+            <h2 className={h2}>Dois jeitos de trabalhar com a OECO</h2>
+            <div className="mt-12 grid sm:grid-cols-2 gap-4">
+              {[
+                ['BPO Financeiro', 'Para enxergar e organizar', 'Os números do mês claros, onde o lucro escapa e quanto você pode retirar.'],
+                ['CFO as a Service', 'Para decidir e crescer', 'Quanto cobrar, metas e indicadores todo mês e números prontos para sócios e investidores.'],
+              ].map(([name, role, text]) => (
+                <Link key={name} to="/servicos" className="block rounded-3xl border border-[#E5E0D8] bg-white p-6 sm:p-8 transition-all hover:-translate-y-0.5 hover:border-[#1E3A2B]">
+                  <h3 className="font-serif text-2xl text-[#1C1917]">{name}</h3>
+                  <p className="text-xs uppercase tracking-[0.2em] font-bold text-[#1E3A2B] mt-2">{role}</p>
+                  <p className="text-[#4A443E] mt-4 leading-relaxed">{text}</p>
+                </Link>
+              ))}
+            </div>
+            <div className="mt-10 flex flex-col items-center gap-5 text-center">
+              <Link to="/servicos" className={primaryBtn}>
+                Conheça nossos serviços
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Link>
+              <Link to="/servicos#oeco-start" className="min-h-11 inline-flex items-center text-[#4A443E] hover:text-[#1C1917] underline underline-offset-4 decoration-[#B89758]">
+                Está começando? Conheça o OECO Start, R$ 97/mês
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* 8. QUEM FAZ */}
+        <section className={`${section} bg-[#F4F1EA]`}>
+          <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+            <div className="lg:col-span-5">
+              <div className={photoFrame}>
+                <img src="/images/ensaio/matheus-sofa-busto.jpg" alt="Matheus Marques, fundador da OECO" loading="lazy" className={photo} />
               </div>
             </div>
-
-            {/* Trajetória & Visão Editorial (Col 7) */}
-            <div className="lg:col-span-7 space-y-8">
-              
-              <div className="space-y-2">
-                <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#1E3A2B]">
-                  Liderança & Direção
-                </span>
-                <h2 className="font-serif text-3xl sm:text-5xl font-normal text-[#1C1917] tracking-tight">
-                  Matheus Marques
-                </h2>
-                <p className="text-xs uppercase tracking-wider text-[#78716C] font-semibold">
-                  Fundador da OECO • Mestre em Ciências Contábeis (UFRJ) • CRC Ativo
-                </p>
-              </div>
-
-              {/* Citação Pessoal */}
-              <blockquote className="border-l-2 border-[#1E3A2B] pl-5 py-1">
-                <p className="font-serif text-lg sm:text-xl text-[#2B2523] italic leading-relaxed font-normal">
-                  "O empresário de serviços não precisa de relatórios contábeis frios de fim de mês. Ele precisa de alguém experiente que olhe nos olhos, diga a verdade sobre os números e proteja o patrimônio construído."
-                </p>
-              </blockquote>
-
-              <p className="text-sm text-[#57524C] font-light leading-relaxed">
-                Mestre em Ciências Contábeis pela UFRJ. Combina a formação analítica de elite com a vivência prática executiva no comando de operações reais, garantindo atendimento consultivo direto e tomada de decisão fundamentada em dados.
+            <div className="lg:col-span-7 space-y-6">
+              <h2 className={h2}>Quem cuida dos seus números</h2>
+              <p className="text-lg text-[#4A443E] leading-relaxed">
+                Sou Matheus Marques, contador e mestre em Ciências Contábeis pela UFRJ. Trabalhei com demonstrações financeiras em Furnas, com BPO e com controladoria em startups. De 2022 a 2026, na Carta, nos Estados Unidos, fiz a implantação contábil de fundos de investimento.
               </p>
-
-              {/* Linha de Trajetória / Credenciais em 3 Blocos */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-[#E5E0D8] text-xs">
-                <div className="space-y-1">
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-[#1E3A2B] block">
-                    Padrão Global
-                  </span>
-                  <strong className="text-[#1C1917] block font-semibold">Carta (EUA)</strong>
-                  <span className="text-[#78716C] block leading-snug">Auditoria e reconstrução do histórico financeiro de fundos de investimento.</span>
-                </div>
-
-                <div className="space-y-1">
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-[#1E3A2B] block">
-                    Prova de Execução
-                  </span>
-                  <strong className="text-[#1C1917] block font-semibold">Lemobs</strong>
-                  <span className="text-[#78716C] block leading-snug">Estruturação financeira e governança escalável.</span>
-                </div>
-
-                <div className="space-y-1">
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-[#1E3A2B] block">
-                    Grande Porte
-                  </span>
-                  <strong className="text-[#1C1917] block font-semibold">Furnas</strong>
-                  <span className="text-[#78716C] block leading-snug">Demonstrações contábeis e rigor de auditoria.</span>
-                </div>
+              <p className="text-lg text-[#4A443E] leading-relaxed">
+                Amo a ciência contábil e não suporto a burocracia que a cerca. A OECO existe para que o número volte a servir a quem decide.
+              </p>
+              <p className="font-serif text-xl text-[#1C1917]">Matheus Marques · Contador, CRC 127150/O</p>
+              <div className="pt-6 border-t border-[#E5E0D8] flex flex-wrap items-center gap-6 text-sm text-[#4A443E]">
+                <span className="flex items-center gap-2"><Phone className="w-4 h-4 text-[#1E3A2B]" />(21) 97341-3967</span>
+                <span className="flex items-center gap-2"><Mail className="w-4 h-4 text-[#1E3A2B]" />marques@oecofs.com</span>
+                <span className="flex items-center gap-2"><Instagram className="w-4 h-4 text-[#1E3A2B]" />@cfomarques</span>
               </div>
-
-              {/* Canais de Contato Direto */}
-              <div className="pt-4 border-t border-[#E5E0D8] flex flex-wrap items-center gap-6 text-xs text-[#57524C]">
-                <div className="flex items-center gap-2">
-                  <Phone className="w-3.5 h-3.5 text-[#1E3A2B]" />
-                  <span>(21) 97341-3967</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Mail className="w-3.5 h-3.5 text-[#1E3A2B]" />
-                  <span>marques@oecofs.com</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Instagram className="w-3.5 h-3.5 text-[#1E3A2B]" />
-                  <span>@cfomarques</span>
-                </div>
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* ============================================================ */}
-      {/* DOBRA 7: CTA FINAL — O PROTOCOLO DO DIAGNÓSTICO             */}
-      {/* ============================================================ */}
-      <section className="py-24 md:py-32 px-4 sm:px-6 lg:px-12 bg-[#1C1917] text-[#F9F7F2]">
-        <div className="max-w-4xl mx-auto text-center space-y-10">
-          
-          <div className="space-y-4">
-            <span className="text-xs uppercase tracking-[0.25em] font-semibold text-[#B89758]">
-              O Ponto de Partida Obrigatório
-            </span>
-            <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-normal text-white tracking-tight leading-[1.12]">
-              Nenhum tratamento é prescrito antes de um exame clínico detalhado.
-            </h2>
-            <p className="text-base sm:text-lg text-[#D6D0C7] max-w-2xl mx-auto font-light leading-relaxed">
-              Na OECO, nenhum serviço é contratado sem o Diagnóstico Financeiro de 60 minutos (R$ 350, abatidos se você contratar em até 15 dias). Analisamos o seu fluxo de caixa, a conformidade fiscal e os processos antes de recomendar qualquer solução.
-            </p>
-          </div>
-
-          {/* Como funciona o diagnóstico */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left border-y border-[#38332E] py-8 text-xs text-[#D6D0C7]">
-            <div className="space-y-1 p-2">
-              <span className="font-mono text-[#B89758] block font-bold">FASE 1</span>
-              <strong className="text-white block">Antes da Sessão</strong>
-              <span>Você responde algumas perguntas e nos envia os documentos que pedirmos.</span>
-            </div>
-            <div className="space-y-1 p-2">
-              <span className="font-mono text-[#B89758] block font-bold">FASE 2</span>
-              <strong className="text-white block">Sessão de 60 Minutos</strong>
-              <span>Rotina financeira, custos, margem real e enquadramento fiscal, com os seus números.</span>
-            </div>
-            <div className="space-y-1 p-2">
-              <span className="font-mono text-[#B89758] block font-bold">FASE 3</span>
-              <strong className="text-white block">Resultados e Proposta</strong>
-              <span>Em até 7 dias, uma reunião com o que encontramos e a proposta para o seu porte e mercado.</span>
             </div>
           </div>
+        </section>
 
-          <div className="pt-2">
-            <Button
-              onClick={() => openModal()}
-              size="lg"
-              className="bg-[#1E3A2B] hover:bg-[#2A4D3B] text-white px-10 py-7 text-sm font-semibold tracking-wide rounded-none border border-[#1E3A2B] transition-all duration-300 flex items-center justify-center gap-3 mx-auto cursor-pointer shadow-lg"
-            >
-              <span>Agendar Diagnóstico Financeiro (R$ 350)</span>
-              <ArrowRight className="w-4 h-4" />
-            </Button>
-            <p className="text-[11px] text-[#A8A29E] mt-3">
-              Reunião executiva online conduzida diretamente pela nossa liderança.
-            </p>
-          </div>
+        {/* 11. DIAGNÓSTICO: chamada principal, antes das perguntas */}
+        <DiagnosticoCta />
 
-        </div>
-      </section>
-
-    </div>
+        {/* 12. DÚVIDAS (depoimentos entram antes daqui quando houver depoimentos autorizados) */}
+        <FaqList items={FAQ} />
+      </div>
+    </MotionConfig>
   );
 };

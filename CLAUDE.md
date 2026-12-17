@@ -7,7 +7,8 @@ Site institucional da OECO Financial Solutions (Vite + React 19 + Tailwind 4 + f
 - **A direção visual e as alegações já decididas vencem qualquer padrão de skill.** Direção "editorial com assinatura": base linho, café e verde, títulos com serifa e o fio da tecelã ligando as seções. Nada de "50+ parceiros". A experiência na Carta deve ser descrita com exatidão e sem exagero. O vídeo de marca nunca vai no hero. Os detalhes estão nas memórias do projeto.
 - **Oferta, preços e prazos seguem as decisões registradas.** Sem preço dos planos de BPO no site (o valor vem depois do diagnóstico; decisão de 16/12/2026), diagnóstico pago de R$ 350 com 60 min, segmento prioritário advocacia. Não reintroduza diagnóstico gratuito nem prometa conciliação diária desde o primeiro mês.
 - **Alegações moderadas e comprováveis** (regras do CFC; o público é conservador).
-- **SEO** fica para depois do redesign.
+- **Toda página tem uma seção de Perguntas frequentes** (FAQ), escrita para GEO e SEO: pergunta no jeito do cliente, primeira frase já responde.
+- **SEO** técnico (robots, sitemap, dados estruturados) fica para depois do redesign.
 
 ## Ferramentas instaladas neste projeto
 

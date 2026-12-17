@@ -279,6 +279,14 @@ Garantir acesso irrestrito para crawlers generativos:
 - `ClaudeBot` (Anthropic)
 - `Google-Extended` e `Googlebot` (Google Gemini / Search)
 
+### 5.4. Mapa do site, FAQ e diferenciais para IAs (adicionado em 16/12/2026)
+- **`sitemap.xml`** com todas as páginas públicas e **`robots.txt`** apontando para ele.
+- **Perguntas frequentes em toda página**, no jeito que o cliente pergunta a uma IA, com a primeira frase já respondendo (5.1), marcadas com `FAQPage` (5.2).
+- **Página visível "Por que a OECO":** os diferenciais da OECO, falando só da OECO, com tabela que compara modelos de trabalho (funcionário interno, só o contador, BPO comum, OECO), sem citar concorrentes.
+- **`llms.txt`** na raiz do site: resumo da OECO para IAs (quem somos, serviços, Método OECO, diferenciais, links), com o mesmo conteúdo que o site mostra.
+- **Perfis fora do site** (Google Perfil da Empresa, LinkedIn) com os mesmos fatos.
+- Nada de texto escondido só para robôs.
+
 ---
 
 ## 🏗️ 6. Matriz de Componentes e Estrutura de Arquivos

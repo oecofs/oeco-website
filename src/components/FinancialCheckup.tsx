@@ -9,7 +9,7 @@ import { buildWhatsAppLink } from '@/utils/whatsapp';
 // Só respostas do visitante; nenhum valor em R$ estimado.
 // ==========================================
 
-type Segment = 'advocacia' | 'servicos' | 'saude' | 'comercio' | 'outro';
+export type Segment = 'advocacia' | 'servicos' | 'saude' | 'comercio' | 'outro';
 
 interface Question {
   id: string;
@@ -127,9 +127,9 @@ const LEVELS = [
   },
 ];
 
-export const FinancialCheckup: React.FC = () => {
+export const FinancialCheckup: React.FC<{ initialSegment?: Segment | null }> = ({ initialSegment = null }) => {
   const { openModal } = useDiagnosticModal();
-  const [segment, setSegment] = useState<Segment | null>(null);
+  const [segment, setSegment] = useState<Segment | null>(initialSegment);
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Record<string, Answer>>({});
 
@@ -177,7 +177,7 @@ export const FinancialCheckup: React.FC = () => {
   };
 
   const optionBtn =
-    'w-full sm:w-auto min-w-[140px] px-8 py-4 text-sm font-semibold tracking-wide border transition-all duration-200 cursor-pointer';
+    'w-full sm:w-auto min-w-[140px] min-h-14 rounded-full px-8 py-4 text-base font-semibold tracking-wide border transition-all duration-200 cursor-pointer';
 
   return (
     <section
@@ -190,11 +190,10 @@ export const FinancialCheckup: React.FC = () => {
             Check-up financeiro · 2 minutos
           </span>
           <h2 className="font-serif text-3xl sm:text-5xl font-normal text-[#1C1917] tracking-tight mt-3 leading-tight">
-            Quanto da sua empresa você <span className="italic text-[#1E3A2B]">enxerga</span> de verdade?
+            Onde o seu financeiro está <span className="italic text-[#1E3A2B]">pedindo atenção</span>?
           </h2>
-          <p className="mt-4 text-[#4A443E] text-lg font-light">
-            Perguntas de sim ou não, que você responde sem precisar ligar para o contador. O resultado aparece na hora,
-            sem cadastro.
+          <p className="mt-4 text-[#4A443E] text-lg">
+            Responda perguntas rápidas de sim ou não. Em 2 minutos, você recebe os pontos de atenção do seu escritório.
           </p>
         </div>
 
@@ -212,7 +211,7 @@ export const FinancialCheckup: React.FC = () => {
           />
         </div>
 
-        <div className="bg-[#F9F7F2] border border-[#E5E0D8] p-6 sm:p-12 min-h-[320px]">
+        <div className="rounded-3xl bg-[#F9F7F2] border border-[#E5E0D8] p-6 sm:p-12 min-h-[320px] shadow-[0_24px_60px_-32px_rgba(28,25,23,0.3)]">
           <AnimatePresence mode="wait">
             {!segment && (
               <motion.div
@@ -234,7 +233,7 @@ export const FinancialCheckup: React.FC = () => {
                         setStep(0);
                         setAnswers({});
                       }}
-                      className="text-left px-5 py-4 border border-[#E5E0D8] hover:border-[#1E3A2B] hover:bg-white text-[#1C1917] transition-colors cursor-pointer flex items-center justify-between group"
+                      className="text-left px-5 py-4 rounded-2xl border border-[#E5E0D8] hover:border-[#1E3A2B] hover:bg-white text-[#1C1917] transition-colors cursor-pointer flex items-center justify-between group"
                     >
                       <span>{s.label}</span>
                       <ArrowRight className="w-4 h-4 text-[#8C8275] group-hover:text-[#1E3A2B] group-hover:translate-x-1 transition-all" />
@@ -296,7 +295,7 @@ export const FinancialCheckup: React.FC = () => {
                     {healthyCount} de {questions.length} pontos em ordem
                   </span>
                 </div>
-                <p className="text-[#4A443E] text-lg font-light leading-relaxed mb-8">{level.text}</p>
+                <p className="text-[#4A443E] text-lg leading-relaxed mb-8">{level.text}</p>
 
                 {alerts.length > 0 && (
                   <div className="mb-10">
@@ -321,23 +320,23 @@ export const FinancialCheckup: React.FC = () => {
 
                 <div className="border-t border-[#E5E0D8] pt-8 space-y-4">
                   <p className="text-[#4A443E]">
-                    No <strong className="text-[#1C1917]">diagnóstico financeiro (60 min, R$ 350)</strong>, olhamos esses pontos com
-                    os seus números e você recebe as prioridades para o trimestre. O valor é abatido se você contratar em até 15 dias.
+                    No <strong className="text-[#1C1917]">diagnóstico financeiro</strong>, olhamos esses pontos com
+                    os seus números e você recebe as prioridades para o trimestre.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-3">
                     <button
                       type="button"
                       onClick={() => openModal()}
-                      className="px-6 py-4 bg-[#1C1917] hover:bg-[#1E3A2B] text-[#F9F7F2] text-sm font-semibold tracking-wide inline-flex items-center justify-center gap-3 transition-colors cursor-pointer group"
+                      className="min-h-14 rounded-full px-7 py-4 bg-[#1E3A2B] hover:bg-[#14281D] text-[#F9F7F2] text-base font-semibold inline-flex items-center justify-center gap-3 transition-colors cursor-pointer group"
                     >
-                      Agendar o diagnóstico
+                      Agendar meu diagnóstico
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </button>
                     <a
                       href={whatsappSummary()}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-6 py-4 border border-[#1C1917] text-[#1C1917] hover:bg-white text-sm font-semibold tracking-wide inline-flex items-center justify-center gap-3 transition-colors"
+                      className="min-h-14 rounded-full px-7 py-4 border border-[#1C1917]/30 text-[#1C1917] hover:bg-white text-base font-semibold inline-flex items-center justify-center gap-3 transition-colors"
                     >
                       <MessageCircle className="w-4 h-4" />
                       Receber o resumo no WhatsApp

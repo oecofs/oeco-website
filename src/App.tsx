@@ -4,6 +4,7 @@ import { Navbar } from './components/Navbar';
 import { ScrollToTop } from './components/ScrollToTop';
 import { HomePage } from './pages/HomePage';
 import { BpoPage } from './pages/BpoPage';
+import { ServicesPage } from './pages/ServicesPage';
 import { HistoryPage } from './pages/HistoryPage';
 import { OnboardingPage } from './pages/OnboardingPage';
 import { MatheusPerfilGainsPage } from './pages/MatheusPerfilGainsPage';
@@ -14,6 +15,7 @@ import { Forms001Page } from './pages/Forms001Page';
 import { BeautyWorkshopPage } from './pages/BeautyWorkshopPage';
 import { DiagnosticModalProvider, useDiagnosticModal } from './context/DiagnosticModalContext';
 import { DiagnosticModal } from './components/DiagnosticModal';
+import { SiteFooter } from './components/SiteFooter';
 
 function AppContent() {
   const location = useLocation();
@@ -46,6 +48,7 @@ function AppContent() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/bpo-financeiro" element={<BpoPage />} />
+          <Route path="/servicos" element={<ServicesPage />} />
           <Route path="/diagnostico" element={<HomePage />} />
           <Route path="/pre-diagnostico" element={<HomePage />} />
           <Route path="/diagnostico-de-caixa" element={<HomePage />} />
@@ -68,6 +71,9 @@ function AppContent() {
           <Route path="*" element={<HomePage />} />
         </Routes>
       </main>
+
+      {/* shortcut: /bpo-financeiro e /onboarding ainda usam o rodapé antigo (CtaFooterSection); tirar a exceção quando forem refeitas */}
+      {!isStandalone && !['/bpo-financeiro', '/onboarding'].includes(location.pathname.toLowerCase()) && <SiteFooter />}
 
       {/* Modal de Diagnóstico de Caixa OECO (ocultado em páginas standalone) */}
       {!isStandalone && <DiagnosticModal />}
