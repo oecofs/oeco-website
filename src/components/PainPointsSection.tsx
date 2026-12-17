@@ -130,7 +130,7 @@ export const PainPointsSection: React.FC = () => {
               Identifique quanto a sua construtora está deixando na mesa todo mês
             </h4>
             <p className="text-sm text-[#FAF8F5]/80 mt-1">
-              Uma conversa técnica e objetiva de 30 minutos sobre a estrutura de caixa dos seus projetos.
+              Uma conversa técnica e objetiva de 60 minutos sobre a estrutura de caixa dos seus projetos.
             </p>
           </div>
           <a

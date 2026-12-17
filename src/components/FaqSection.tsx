@@ -28,7 +28,7 @@ export const FaqSection: React.FC = () => {
     },
     {
       q: 'Qual é o primeiro passo para começar com a OECO?',
-      a: 'O primeiro passo é um Diagnóstico Financeiro de 30 minutos. Nessa conversa direta, analisamos a dinâmica de pagamentos, prazos de recebimento e controle de projetos da sua empresa para identificar onde o caixa pode estar sangrando e apresentar a melhor solução de gestão.',
+      a: 'O primeiro passo é um Diagnóstico Financeiro de 60 minutos. Nessa conversa direta, analisamos a dinâmica de pagamentos, prazos de recebimento e controle de projetos da sua empresa para identificar onde o caixa pode estar sangrando e apresentar a melhor solução de gestão.',
     },
   ];
 

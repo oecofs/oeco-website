@@ -23,7 +23,7 @@ export const CtaFooterSection: React.FC = () => {
               Vamos analisar o fluxo de caixa dos seus projetos atuais?
             </h2>
             <p className="text-sm sm:text-base lg:text-lg text-[#FAF8F5]/85 leading-relaxed mb-8 max-w-2xl mx-auto">
-              Em 30 minutos, mostramos onde a sua empresa pode estar perdendo margem e como estruturar processos diários sólidos sem interromper o andamento do canteiro.
+              Em 60 minutos, mostramos onde a sua empresa pode estar perdendo margem e como estruturar processos diários sólidos sem interromper o andamento do canteiro.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <button
