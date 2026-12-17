@@ -288,12 +288,42 @@ export const FinancialCheckup: React.FC<{ initialSegment?: Segment | null }> = (
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4 }}
               >
-                <p className="text-xs uppercase tracking-[0.2em] text-[#8C8275] mb-3">Seu resultado</p>
-                <div className="flex flex-col sm:flex-row sm:items-end gap-2 sm:gap-6 mb-4">
-                  <h3 className="font-serif text-3xl sm:text-4xl text-[#1E3A2B]">{level.title}</h3>
-                  <span className="text-[#4A443E] text-sm pb-1">
-                    {healthyCount} de {questions.length} pontos em ordem
-                  </span>
+                {/* Momento 2: o resultado chega como um relatório feito para a pessoa */}
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.2em] font-bold text-[#1C1917]">Relatório do check-up</p>
+                    <p className="mt-1 text-sm text-[#5F5850]">
+                      {SEGMENTS.find((s) => s.id === segment)?.label} · {new Date().toLocaleDateString('pt-BR')}
+                    </p>
+                  </div>
+                  <img src="/images/brand/sublogo-oeco-green.png" alt="" className="hidden sm:block h-8 w-auto opacity-80" />
+                </div>
+                <svg aria-hidden viewBox="0 0 600 12" preserveAspectRatio="none" className="mt-5 mb-8 h-3 w-full">
+                  <motion.path
+                    d="M0 6 C100 0 200 12 300 6 S500 0 600 6"
+                    fill="none"
+                    stroke="#B89758"
+                    strokeWidth="1.5"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 1.2, ease: 'easeInOut' }}
+                  />
+                </svg>
+                <div className="flex items-center gap-5 sm:gap-8 mb-4">
+                  <motion.div
+                    initial={{ scale: 0.6, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ delay: 0.5, type: 'spring', stiffness: 260, damping: 18 }}
+                    className="shrink-0 grid place-items-center w-20 h-20 sm:w-24 sm:h-24 rounded-full border-2 border-[#1E3A2B] text-[#1E3A2B]"
+                  >
+                    <span className="font-serif text-2xl sm:text-3xl leading-none">
+                      {healthyCount}<span className="text-base text-[#5F5850]">/{questions.length}</span>
+                    </span>
+                  </motion.div>
+                  <div>
+                    <h3 className="font-serif text-3xl sm:text-4xl text-[#1E3A2B] leading-tight">{level.title}</h3>
+                    <p className="mt-1 text-sm text-[#5F5850]">{healthyCount} de {questions.length} pontos em ordem</p>
+                  </div>
                 </div>
                 <p className="text-[#4A443E] text-lg leading-relaxed mb-8">{level.text}</p>
 
@@ -308,7 +338,7 @@ export const FinancialCheckup: React.FC<{ initialSegment?: Segment | null }> = (
                           key={a.id}
                           initial={{ opacity: 0, x: -8 }}
                           animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: 0.15 + i * 0.08 }}
+                          transition={{ delay: 0.9 + i * 0.25 }}
                           className="flex gap-4 border-l-2 border-[#B45309] pl-4 py-1 text-[#1C1917]"
                         >
                           {a.alert}

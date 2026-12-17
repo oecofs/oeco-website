@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import { motion, useScroll, MotionConfig, useReducedMotion } from 'framer-motion';
+import { motion, MotionConfig, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Phone, Mail, Instagram } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useDiagnosticModal } from '@/context/DiagnosticModalContext';
 import { FinancialCheckup, type Segment } from '@/components/FinancialCheckup';
+import { SaldoMoment } from '@/components/SaldoMoment';
+import { ThreadStitch } from '@/components/ThreadStitch';
 import { section, h2, primaryBtn, secondaryBtn, photo, photoFrame, FaqList, DiagnosticoCta } from '@/components/PageBlocks';
 
 // Textos aprovados em 17/12/2026 (doc "Texto da nova Home da OECO").
@@ -37,12 +39,6 @@ const CASES: { id: string; label: string; promise: string; plan: string; segment
     plan: 'BPO Financeiro',
     segment: null,
   },
-];
-
-const LEDGER = [
-  { label: 'Alvará a repassar ao cliente', value: '− R$ 42.000' },
-  { label: 'Impostos do mês', value: '− R$ 9.000' },
-  { label: 'Contas e salários até o fim do mês', value: '− R$ 17.000' },
 ];
 
 const MONTH = [
@@ -100,7 +96,6 @@ const WovenThread: React.FC = () => {
 
 export const HomePage: React.FC = () => {
   const { openModal } = useDiagnosticModal();
-  const { scrollYProgress } = useScroll();
   const [activeCase, setActiveCase] = useState<string | null>(null);
   const [checkupSegment, setCheckupSegment] = useState<Segment | null>(null);
   const [checkupKey, setCheckupKey] = useState(0);
@@ -117,11 +112,6 @@ export const HomePage: React.FC = () => {
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#F9F7F2] text-[#1C1917] selection:bg-[#1E3A2B] selection:text-white relative">
 
-        {/* O fio da tecelã: uma linha que se tece enquanto o leitor desce e liga as seções */}
-        <div aria-hidden className="hidden lg:block fixed left-6 top-0 h-screen w-px bg-[#E5E0D8] z-10 pointer-events-none">
-          <motion.div className="w-px h-full bg-[#1E3A2B] origin-top" style={{ scaleY: scrollYProgress }} />
-        </div>
-
         {/* 1. TOPO */}
         <section className="relative overflow-hidden pt-32 pb-20 md:pt-44 md:pb-28 px-5 sm:px-6 lg:px-12 border-b border-[#E5E0D8]">
           <motion.div
@@ -130,8 +120,10 @@ export const HomePage: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: 'easeOut' }}
           >
-            <p className="inline-block rounded-full border border-[#1E3A2B]/25 px-4 py-2 text-xs sm:text-sm uppercase tracking-[0.16em] font-bold text-[#1E3A2B]">
-              BPO Financeiro para advogados e escritórios de advocacia
+            <p className="inline-flex items-center gap-3 whitespace-nowrap font-serif italic text-base sm:text-xl text-[#1E3A2B]">
+              <span aria-hidden className="h-px w-8 bg-[#B89758]" />
+              BPO Financeiro para a advocacia
+              <span aria-hidden className="h-px w-8 bg-[#B89758]" />
             </p>
             <h1 className="font-serif text-[3.2rem] sm:text-7xl lg:text-[5.5rem] font-normal tracking-tight leading-[1.02] mt-8">
               Faturamento é vaidade
@@ -192,32 +184,20 @@ export const HomePage: React.FC = () => {
           </div>
         </section>
 
+        <ThreadStitch kind="ltr" />
+
         {/* 2. O SALDO QUE SE DESFAZ */}
         <section className={section}>
           <div className="max-w-3xl mx-auto">
             <h2 className={h2}>R$ 84.000 na conta. Quanto disso é do escritório?</h2>
-            <div className="mt-12 rounded-3xl border border-[#E5E0D8] bg-white p-6 sm:p-10 shadow-[0_24px_60px_-32px_rgba(28,25,23,0.35)] font-mono text-sm sm:text-base">
-              <p className="text-xs uppercase tracking-[0.2em] text-[#8C8275] font-sans mb-6">Exemplo ilustrativo</p>
-              <div className="flex justify-between pb-4 border-b border-[#E5E0D8]">
-                <span>Saldo na conta</span>
-                <span>R$ 84.000</span>
-              </div>
-              {LEDGER.map((l) => (
-                <div key={l.label} className="flex justify-between gap-4 py-4 border-b border-[#E5E0D8] text-[#4A443E]">
-                  <span>{l.label}</span>
-                  <span className="shrink-0">{l.value}</span>
-                </div>
-              ))}
-              <div className="flex justify-between pt-5 text-[#1E3A2B] font-bold">
-                <span>Do escritório, de verdade</span>
-                <span>R$ 16.000</span>
-              </div>
-            </div>
+            <SaldoMoment />
             <p className="mt-8 text-lg text-[#4A443E] leading-relaxed">
               Saldo alto não quer dizer mês bom. A OECO mostra o que é do escritório, o que é de terceiros e quanto o mês realmente deixou de lucro.
             </p>
           </div>
         </section>
+
+        <ThreadStitch kind="rtl" />
 
         {/* 3. O MÊS DE QUEM CUIDA SOZINHO */}
         <section className={`${section} bg-[#F4F1EA]`}>
@@ -236,13 +216,18 @@ export const HomePage: React.FC = () => {
           </div>
         </section>
 
+        <ThreadStitch kind="ltr" />
+
         {/* 4. CHECK-UP */}
         <FinancialCheckup key={checkupKey} initialSegment={checkupSegment} />
+
+        <ThreadStitch kind="rtl" />
 
         {/* 5. O QUE MUDA */}
         <section className={section}>
           <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            <div className="lg:col-span-5">
+            {/* no computador o título acompanha a rolagem até o último ponto da lista */}
+            <div className="lg:col-span-5 lg:sticky lg:top-32">
               <h2 className={h2}>O que muda quando a OECO entra</h2>
             </div>
             <ol className="lg:col-span-7 divide-y divide-[#E5E0D8] border-y border-[#E5E0D8]">
@@ -259,6 +244,8 @@ export const HomePage: React.FC = () => {
           </div>
         </section>
 
+
+        <ThreadStitch kind="ltr" />
 
         {/* 7. BPO FINANCEIRO E CFO AS A SERVICE (resumo; o completo fica em /servicos) */}
         <section className={section}>
@@ -288,6 +275,8 @@ export const HomePage: React.FC = () => {
           </div>
         </section>
 
+        <ThreadStitch kind="rtl" />
+
         {/* 8. QUEM FAZ */}
         <section className={`${section} bg-[#F4F1EA]`}>
           <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
@@ -304,15 +293,11 @@ export const HomePage: React.FC = () => {
               <p className="text-lg text-[#4A443E] leading-relaxed">
                 Amo a ciência contábil e não suporto a burocracia que a cerca. A OECO existe para que o número volte a servir a quem decide.
               </p>
-              <p className="font-serif text-xl text-[#1C1917]">Matheus Marques · Contador, CRC 127150/O</p>
-              <div className="pt-6 border-t border-[#E5E0D8] flex flex-wrap items-center gap-6 text-sm text-[#4A443E]">
-                <span className="flex items-center gap-2"><Phone className="w-4 h-4 text-[#1E3A2B]" />(21) 97341-3967</span>
-                <span className="flex items-center gap-2"><Mail className="w-4 h-4 text-[#1E3A2B]" />marques@oecofs.com</span>
-                <span className="flex items-center gap-2"><Instagram className="w-4 h-4 text-[#1E3A2B]" />@cfomarques</span>
-              </div>
             </div>
           </div>
         </section>
+
+        <ThreadStitch kind="knot" />
 
         {/* 11. DIAGNÓSTICO: chamada principal, antes das perguntas */}
         <DiagnosticoCta />
