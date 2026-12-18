@@ -1,36 +1,19 @@
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, useContext, ReactNode } from 'react';
+import { useNavigate } from 'react-router-dom';
 
+// O diagnóstico deixou de ser um modal: "openModal" agora leva à página /diagnostico.
+// O nome ficou para não mexer nos botões que já o chamam.
 interface DiagnosticModalContextType {
-  isOpen: boolean;
-  initialSegment: string;
   openModal: (segment?: string) => void;
-  closeModal: () => void;
 }
 
 const DiagnosticModalContext = createContext<DiagnosticModalContextType | undefined>(undefined);
 
 export const DiagnosticModalProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [initialSegment, setInitialSegment] = useState('');
+  const navigate = useNavigate();
+  const openModal = () => navigate('/diagnostico');
 
-  const openModal = (segment?: string) => {
-    if (segment) {
-      setInitialSegment(segment);
-    } else {
-      setInitialSegment('');
-    }
-    setIsOpen(true);
-  };
-
-  const closeModal = () => {
-    setIsOpen(false);
-  };
-
-  return (
-    <DiagnosticModalContext.Provider value={{ isOpen, initialSegment, openModal, closeModal }}>
-      {children}
-    </DiagnosticModalContext.Provider>
-  );
+  return <DiagnosticModalContext.Provider value={{ openModal }}>{children}</DiagnosticModalContext.Provider>;
 };
 
 export const useDiagnosticModal = (): DiagnosticModalContextType => {

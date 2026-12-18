@@ -16,7 +16,7 @@ export const photoFrame = 'aspect-4/5 overflow-hidden rounded-[2rem] bg-[#ECE8E0
 export const photo = 'w-full h-full object-cover transition-transform duration-700 hover:scale-[1.03]';
 
 const METHOD = [
-  ['Reconhecer a árvore', 'Antes do contrato', 'No diagnóstico, entendemos como o escritório recebe, paga e decide. Resultado e proposta em até 7 dias.'],
+  ['Reconhecer a árvore', 'Antes do contrato', 'No diagnóstico, entendemos como o escritório recebe, paga e decide, e entregamos o laudo com a proposta.'],
   ['Aproximar as folhas', 'Dias 1 a 30', 'Acessos, permissões bancárias e alinhamento com o seu contador. Quem aprova os pagamentos é você.'],
   ['Tecer', 'Dias 30 a 60', 'A rotina começa a rodar. Em até 45 dias, você recebe o primeiro relatório financeiro confiável para decidir.'],
   ['Proteger o ninho', 'Todo mês', 'Fechamento até o dia 15 e uma reunião de 30 minutos: o que mudou, por quê e o que decidir.'],
@@ -66,9 +66,9 @@ export const FaqList: React.FC<{ items: string[][] }> = ({ items }) => (
 );
 
 const DIAGNOSTICO_STEPS = [
-  ['Você envia o que precisamos ver', 'Responde algumas perguntas e manda os documentos que pedirmos. A análise começa antes da conversa.'],
-  ['A conversa, com os seus números', 'Rotina, custos, margem real e impostos do escritório, olhados junto com você.'],
-  ['O retorno em até 7 dias', 'Uma reunião com o que encontramos, as prioridades e a proposta para o seu escritório.'],
+  ['Você responde 18 perguntas', 'Pela internet, em uns 10 minutos. Elas mostram como você se relaciona com os números.'],
+  ['Uma conversa de 60 minutos', 'Entendemos a rotina do dinheiro no escritório e pedimos os documentos para a análise.'],
+  ['O laudo e a proposta', 'Com os documentos em mãos, uma conversa de 20 minutos para entregar o laudo e a proposta feita para o seu caso.'],
 ];
 
 // Chamada principal do site: fica antes das perguntas frequentes, que costumam ser o fim da leitura.
