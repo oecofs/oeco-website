@@ -16,6 +16,7 @@ import { BeautyWorkshopPage } from './pages/BeautyWorkshopPage';
 import { DiagnosticModalProvider } from './context/DiagnosticModalContext';
 import { DiagnosticoPage } from './pages/DiagnosticoPage';
 import { DiagnosticoComecarPage } from './pages/DiagnosticoComecarPage';
+import { CalculadoraAdvogadoPage } from './pages/CalculadoraAdvogadoPage';
 import { SiteFooter } from './components/SiteFooter';
 
 function AppContent() {
@@ -41,6 +42,7 @@ function AppContent() {
           <Route path="/diagnostico/comecar" element={<DiagnosticoComecarPage />} />
           <Route path="/pre-diagnostico" element={<Navigate to="/diagnostico" replace />} />
           <Route path="/diagnostico-de-caixa" element={<Navigate to="/diagnostico" replace />} />
+          <Route path="/calculadora-advogado" element={<CalculadoraAdvogadoPage />} />
           <Route path="/historia" element={<HistoryPage />} />
           <Route path="/onboarding" element={<OnboardingPage />} />
           
