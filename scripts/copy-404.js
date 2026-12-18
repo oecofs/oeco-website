@@ -13,7 +13,7 @@ if (fs.existsSync('dist/index.html')) {
     'calculadora-advogado': {
       title: 'Advogado em 2027: CPF ou sociedade? | Calculadora OECO',
       description: 'Coloque os seus honorários e veja quanto pagaria em 2027 no CPF, já com a CBS, e numa sociedade no Simples Nacional, contando o custo de manter a sociedade.',
-      image: 'og-calculadora-advogado-v2.png',
+      image: 'og-calculadora-advogado.png',
     },
     diagnostico: {
       title: 'Diagnóstico financeiro | OECO Financial Solutions',
