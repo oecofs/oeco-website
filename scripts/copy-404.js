@@ -6,7 +6,7 @@ if (fs.existsSync('dist/index.html')) {
   console.log('SPA 404.html copied successfully for GitHub Pages routing.');
 
   // Pre-generate routes for direct GitHub Pages static hosting
-  const routes = ['forms/beleza', 'historia', 'servicos'];
+  const routes = ['forms/beleza', 'historia', 'servicos', 'diagnostico', 'diagnostico/comecar'];
   for (const route of routes) {
     const routeDir = path.join('dist', route);
     fs.mkdirSync(routeDir, { recursive: true });
