@@ -261,6 +261,29 @@ const Acesso: React.FC = () => {
   const [codigo, setCodigo] = useState('');
   const [aguarde, setAguarde] = useState(false);
   const [aviso, setAviso] = useState('');
+  // Cupom: pode vir no link (?cupom=CODIGO). Quem confere e define o preço é o servidor.
+  const [cupom, setCupom] = useState(() => new URLSearchParams(window.location.search).get('cupom')?.toUpperCase() ?? '');
+  const [abrirCupom, setAbrirCupom] = useState(() => !!new URLSearchParams(window.location.search).get('cupom'));
+  const [aplicado, setAplicado] = useState<{ codigo: string; preco: number } | null>(null);
+  const [avisoCupom, setAvisoCupom] = useState('');
+
+  const aplicarCupom = async (codigo: string) => {
+    if (!codigo.trim()) return;
+    setAvisoCupom('');
+    try {
+      const r = await chamar({ acao: 'cupom', cupom: codigo });
+      if (r.valido) setAplicado({ codigo: r.codigo, preco: r.preco });
+      else { setAplicado(null); setAvisoCupom('Cupom inválido ou vencido.'); }
+    } catch {
+      setAvisoCupom('Não conseguimos conferir o cupom agora. Tente de novo.');
+    }
+  };
+
+  // Cupom que veio no link já é conferido ao abrir a página.
+  useEffect(() => {
+    if (cupom) aplicarCupom(cupom);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const liberar = () => {
     localStorage.setItem(CHAVE, '1');
@@ -297,8 +320,11 @@ const Acesso: React.FC = () => {
         if (r.enviado) setCodigoEnviado(true);
         else setAviso('Não conseguimos enviar o código agora. Tente de novo em alguns instantes.');
       } else {
-        const r = await chamar({ acao: 'comprar', email });
-        if (r.url) window.location.href = r.url;
+        const r = await chamar({ acao: 'comprar', email, ...(aplicado ? { cupom: aplicado.codigo } : {}) });
+        // cupom de 100%: o servidor manda o código para o e-mail, e a pessoa digita aqui
+        if (r.enviado) { setJaPaguei(true); setCodigoEnviado(true); }
+        else if (r.url) window.location.href = r.url;
+        else if (r.erro === 'cupom inválido') { setAplicado(null); setAviso('Esse cupom não vale mais. Tire o cupom ou tente outro.'); }
         else setAviso('Não conseguimos abrir o pagamento agora. Tente de novo em alguns instantes.');
       }
     } catch {
@@ -324,9 +350,21 @@ const Acesso: React.FC = () => {
               ? codigoEnviado
                 ? `Se houver uma compra com ${email}, enviamos um código de 6 números. Ele vale por 5 minutos.`
                 : 'Digite o e-mail que você usou na compra. Enviamos um código para ele.'
-              : 'Compare o CPF e a sociedade com os seus números. Pagamento único por Pix ou cartão, acesso na hora.'}
+              : aplicado?.preco === 0
+                ? 'Compare o CPF e a sociedade com os seus números. Com o cupom, o acesso é grátis: enviamos um código para o seu e-mail.'
+                : 'Compare o CPF e a sociedade com os seus números. Pagamento único por Pix ou cartão, acesso na hora.'}
           </p>
-          {!jaPaguei && <p className="font-serif text-4xl text-[#1C1917] mt-6">R$ 9,99</p>}
+          {!jaPaguei && (
+            aplicado ? (
+              <p className="mt-6">
+                <span className="text-lg text-[#5F5850] line-through mr-3">R$ 9,99</span>
+                <span className="font-serif text-4xl text-[#1C1917]">{aplicado.preco > 0 ? brl(aplicado.preco) : 'Grátis'}</span>
+                <span className="block text-sm font-medium text-[#1E3A2B] mt-1">com o cupom {aplicado.codigo}</span>
+              </p>
+            ) : (
+              <p className="font-serif text-4xl text-[#1C1917] mt-6">R$ 9,99</p>
+            )
+          )}
           {jaPaguei && codigoEnviado ? (
             <label className="block text-left mt-6">
               <span className="block text-sm font-medium text-[#1C1917] mb-1.5">Código</span>
@@ -338,8 +376,20 @@ const Acesso: React.FC = () => {
               <input required type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className={campo} />
             </label>
           )}
+          {!jaPaguei && (abrirCupom ? (
+            <div className="mt-4 text-left">
+              <span className="block text-sm font-medium text-[#1C1917] mb-1.5">Cupom</span>
+              <div className="flex gap-2">
+                <input value={cupom} onChange={(e) => { setCupom(e.target.value.toUpperCase()); setAplicado(null); setAvisoCupom(''); }}  onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); aplicarCupom(cupom); } }} autoCapitalize="characters" className={`${campo} flex-1 uppercase`} />
+                <button type="button" onClick={() => aplicarCupom(cupom)} className="min-h-11 px-4 rounded-xl border border-[#1E3A2B] text-[#1E3A2B] font-medium cursor-pointer">Aplicar</button>
+              </div>
+              {avisoCupom && <p role="alert" className="text-sm font-medium text-[#8A3B2A] mt-2">{avisoCupom}</p>}
+            </div>
+          ) : (
+            <button type="button" onClick={() => setAbrirCupom(true)} className="mt-2 min-h-11 text-sm font-medium text-[#1E3A2B] underline underline-offset-4 decoration-[#B89758] cursor-pointer">Tem cupom?</button>
+          ))}
           <button type="submit" disabled={aguarde} className={`${primaryBtn} w-full mt-4 disabled:opacity-60`}>
-            {aguarde ? 'Aguarde…' : jaPaguei ? (codigoEnviado ? 'Liberar meu acesso' : 'Enviar código') : 'Liberar por R$ 9,99'}
+            {aguarde ? 'Aguarde…' : jaPaguei ? (codigoEnviado ? 'Liberar meu acesso' : 'Enviar código') : aplicado ? (aplicado.preco > 0 ? `Liberar por ${brl(aplicado.preco)}` : 'Liberar grátis') : 'Liberar por R$ 9,99'}
           </button>
           {aviso && <p role="alert" className="text-sm font-medium text-[#8A3B2A] mt-4">{aviso}</p>}
           <button
