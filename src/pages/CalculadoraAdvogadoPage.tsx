@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { ThreadStitch } from '@/components/ThreadStitch';
@@ -243,6 +243,118 @@ const Calculadora: React.FC = () => {
   );
 };
 
+// Acesso pago (R$ 9,99) pelo Mercado Pago. Quem confirma o pagamento é o programa "calculadora-acesso" no Supabase.
+const API = 'https://snedfkllvhpzmawacskl.supabase.co/functions/v1/calculadora-acesso';
+const CHAVE = 'oeco_calc_acesso';
+// shortcut: a liberação fica guardada só no navegador; quem mexe no código consegue abrir. Aceitável para R$ 9,99.
+
+const chamar = async (corpo: object) => {
+  const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) });
+  return r.json();
+};
+
+const Acesso: React.FC = () => {
+  const [liberado, setLiberado] = useState(() => localStorage.getItem(CHAVE) === '1');
+  const [email, setEmail] = useState('');
+  const [jaPaguei, setJaPaguei] = useState(false);
+  const [codigoEnviado, setCodigoEnviado] = useState(false);
+  const [codigo, setCodigo] = useState('');
+  const [aguarde, setAguarde] = useState(false);
+  const [aviso, setAviso] = useState('');
+
+  const liberar = () => {
+    localStorage.setItem(CHAVE, '1');
+    setLiberado(true);
+  };
+
+  // Volta do Mercado Pago: ele devolve a pessoa com ?external_reference=...&status=...
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const ref = q.get('external_reference');
+    if (!ref) return;
+    window.history.replaceState(null, '', window.location.pathname);
+    setAguarde(true);
+    chamar({ acao: 'confirmar', ref })
+      .then((r) => {
+        if (r.ok) liberar();
+        else setAviso('O pagamento ainda não foi aprovado. Pix costuma cair em segundos: quando aparecer como pago, use "Já paguei" com o seu e-mail.');
+      })
+      .catch(() => setAviso('Não conseguimos confirmar agora. Tente "Já paguei" em alguns instantes.'))
+      .finally(() => setAguarde(false));
+  }, []);
+
+  const enviar = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAguarde(true);
+    setAviso('');
+    try {
+      if (jaPaguei && codigoEnviado) {
+        const r = await chamar({ acao: 'codigo', email, codigo });
+        if (r.ok) liberar();
+        else setAviso('Código incorreto ou vencido. Confira o e-mail ou peça um novo código.');
+      } else if (jaPaguei) {
+        const r = await chamar({ acao: 'ja_paguei', email });
+        if (r.enviado) setCodigoEnviado(true);
+        else setAviso('Não conseguimos enviar o código agora. Tente de novo em alguns instantes.');
+      } else {
+        const r = await chamar({ acao: 'comprar', email });
+        if (r.url) window.location.href = r.url;
+        else setAviso('Não conseguimos abrir o pagamento agora. Tente de novo em alguns instantes.');
+      }
+    } catch {
+      setAviso('Não conseguimos falar com o servidor. Confira a internet e tente de novo.');
+    } finally {
+      setAguarde(false);
+    }
+  };
+
+  if (liberado) return <Calculadora />;
+
+  return (
+    <div className="relative">
+      {/* a prévia: a calculadora de verdade, embaçada e sem resposta ao toque */}
+      <div inert aria-hidden className="max-h-[640px] overflow-hidden blur-[3px] select-none pointer-events-none">
+        <Calculadora />
+      </div>
+      <div className="absolute inset-0 flex items-center justify-center p-4 bg-gradient-to-b from-transparent via-[#F9F7F2]/40 to-[#F9F7F2]">
+        <form onSubmit={enviar} className={`${card} w-full max-w-md p-6 sm:p-10 text-center shadow-[0_24px_60px_-32px_rgba(28,25,23,0.45)]`}>
+          <h2 className="font-serif text-3xl text-[#1C1917]">{jaPaguei ? 'Liberar de novo' : 'Libere a calculadora'}</h2>
+          <p className="text-[#4A443E] mt-3 leading-relaxed">
+            {jaPaguei
+              ? codigoEnviado
+                ? `Se houver uma compra com ${email}, enviamos um código de 6 números. Ele vale por 5 minutos.`
+                : 'Digite o e-mail que você usou na compra. Enviamos um código para ele.'
+              : 'Compare o CPF e a sociedade com os seus números. Pagamento único por Pix ou cartão, acesso na hora.'}
+          </p>
+          {!jaPaguei && <p className="font-serif text-4xl text-[#1C1917] mt-6">R$ 9,99</p>}
+          {jaPaguei && codigoEnviado ? (
+            <label className="block text-left mt-6">
+              <span className="block text-sm font-medium text-[#1C1917] mb-1.5">Código</span>
+              <input required inputMode="numeric" autoComplete="one-time-code" pattern="\d{6}" maxLength={6} value={codigo} onChange={(e) => setCodigo(e.target.value.replace(/\D/g, ''))} className={`${campo} text-center tracking-[0.4em]`} />
+            </label>
+          ) : (
+            <label className="block text-left mt-6">
+              <span className="block text-sm font-medium text-[#1C1917] mb-1.5">Seu e-mail</span>
+              <input required type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className={campo} />
+            </label>
+          )}
+          <button type="submit" disabled={aguarde} className={`${primaryBtn} w-full mt-4 disabled:opacity-60`}>
+            {aguarde ? 'Aguarde…' : jaPaguei ? (codigoEnviado ? 'Liberar meu acesso' : 'Enviar código') : 'Liberar por R$ 9,99'}
+          </button>
+          {aviso && <p role="alert" className="text-sm font-medium text-[#8A3B2A] mt-4">{aviso}</p>}
+          <button
+            type="button"
+            onClick={() => { setJaPaguei(!jaPaguei); setCodigoEnviado(false); setCodigo(''); setAviso(''); }}
+            className="mt-4 min-h-11 text-sm font-medium text-[#1E3A2B] underline underline-offset-4 decoration-[#B89758] cursor-pointer"
+          >
+            {jaPaguei ? 'Ainda não comprei' : 'Já paguei'}
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+};
+
 const PREMISSAS = [
   'CBS de 10,4% em 2027 (referência de 10,5% fixada pela Resolução do Senado 61/2026, menos 0,1 ponto) e IBS de 0,1%, os dois com a redução de 30% da advocacia (LC 214/2025). Total: 7,35% sobre os honorários.',
   'Não consideramos créditos de CBS e IBS sobre as suas compras, que podem diminuir o valor no CPF.',
@@ -253,6 +365,7 @@ const PREMISSAS = [
 ];
 
 const FAQ = [
+  ['Quanto custa usar a calculadora?', 'R$ 9,99, pagamento único por Pix ou cartão, pelo Mercado Pago. O acesso fica liberado no aparelho em que você pagou. Em outro aparelho, toque em "Já paguei" e digite o mesmo e-mail da compra.'],
   ['Advogado vai precisar de CNPJ em 2027?', 'Quem atende como pessoa física e não é nanoempreendedor precisa se inscrever no CNPJ da pessoa física a partir de 1º de janeiro de 2027 para pagar CBS e IBS. Como a advocacia não pode ser MEI, o advogado não se enquadra como nanoempreendedor, nem faturando pouco.'],
   ['O CNPJ da pessoa física é abrir empresa?', 'Não. Você continua sendo pessoa física, com carnê-leão e declaração de IR. O CNPJ serve para identificar quem paga CBS e IBS.'],
   ['Advocacia tem desconto na CBS e no IBS?', 'Sim. A Lei Complementar 214/2025 reduz em 30% a alíquota para profissões intelectuais regulamentadas, entre elas a advocacia.'],
@@ -281,7 +394,7 @@ export const CalculadoraAdvogadoPage: React.FC = () => (
 
     <section className={`${section} pt-0 md:pt-0`}>
       <div className="max-w-6xl mx-auto">
-        <Calculadora />
+        <Acesso />
       </div>
     </section>
 
